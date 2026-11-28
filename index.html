@@ -23,6 +23,11 @@
   /* layout: coluna editorial assimétrica; a cortina de fios interativa é o único momento ousado */
   color-scheme:light;
 }
+/* paleta 02 · Terrosa: mesma estrutura, lavanda só na logo */
+:root[data-paleta="terrosa"]{
+  --linho:#F5EEE6;--linho-2:#EBE0D3;--salvia:#7D7465;--lavanda:#C9A27C;--areia:#DCC3A5;--ameixa:#6B4E3D;--tinta:#3A2D24;
+}
+body,.nav,.cortina,.encomenda,.vitrine,footer,.btn,.chips label,.peca::after{transition:background-color .6s ease,color .6s ease,border-color .6s ease}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--linho);color:var(--tinta);font-family:var(--texto);font-weight:300;font-size:1.0625rem;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -38,6 +43,15 @@ h1,h2,h3{font-family:var(--display);font-weight:400;color:var(--ameixa);text-wra
 .btn-linha{background:transparent;color:var(--ameixa)}
 .btn-linha:hover{background:var(--ameixa);color:var(--linho)}
 .btn svg{width:18px;height:18px}
+
+/* BARRA DE PRÉVIA */
+.previa{background:#1F1B1E;color:#E9E3DE;font-size:.88rem}
+.previa .wrap{display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap;padding-block:.65rem}
+.previa .opcoes{display:flex;gap:.3rem;background:#2E292C;border-radius:999px;padding:.3rem}
+.previa button{all:unset;cursor:pointer;padding:.55rem 1.1rem;border-radius:999px;font-weight:500;font-size:.86rem;color:#E9E3DE;display:flex;align-items:center;gap:.5rem}
+.previa button i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.previa button[aria-pressed="true"]{background:#F9F5F2;color:#1F1B1E}
+.previa button:focus-visible{outline:2px solid #C9A27C;outline-offset:2px}
 
 /* NAV */
 .nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--linho) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid color-mix(in srgb,var(--ameixa) 10%,transparent)}
@@ -205,6 +219,16 @@ footer .base{grid-column:1/-1;border-top:1px solid rgba(249,245,242,.12);padding
 </style>
 </head>
 <body>
+
+<div class="previa" role="region" aria-label="Prévia de paletas">
+  <div class="wrap">
+    <span>Prévia para a cliente: veja o site com cada paleta</span>
+    <div class="opcoes">
+      <button type="button" data-paleta="lavanda" aria-pressed="true"><i style="background:#68486D"></i>01 · Lavanda</button>
+      <button type="button" data-paleta="terrosa" aria-pressed="false"><i style="background:#C9A27C"></i>02 · Terrosa</button>
+    </div>
+  </div>
+</div>
 
 <nav class="nav" aria-label="Principal">
   <div class="wrap">
@@ -413,6 +437,18 @@ footer .base{grid-column:1/-1;border-top:1px solid rgba(249,245,242,.12);padding
 </a>
 
 <script>
+/* ---------- Troca de paleta (prévia) ---------- */
+(function(){
+  const bts=document.querySelectorAll('.previa button');
+  function aplica(p){
+    if(p==='terrosa')document.documentElement.dataset.paleta='terrosa'; else delete document.documentElement.dataset.paleta;
+    bts.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.paleta===(p||'lavanda'))));
+    try{localStorage.setItem('ndl-paleta',p)}catch(e){}
+  }
+  bts.forEach(b=>b.addEventListener('click',()=>aplica(b.dataset.paleta)));
+  let ini='lavanda';try{ini=localStorage.getItem('ndl-paleta')||'lavanda'}catch(e){}
+  aplica(ini);
+})();
 /* ---------- Cortina de fios: verlet com nós quadrados em rede de losangos ---------- */
 (function(){
   const cv=document.getElementById('tela'), ctx=cv.getContext('2d');
@@ -514,7 +550,7 @@ footer .base{grid-column:1/-1;border-top:1px solid rgba(249,245,242,.12);padding
   function corHex(){const c=cores.find(x=>x[0]===est.cor);return c&&c[1].startsWith('#')?c[1]:'#D9BFA0'}
   function preview(){
     // corrente de nós quadrados na cor escolhida
-    const h=corHex(),s=$('preview');let o=`<rect width="320" height="150" rx="12" fill="#F1EAE4"/>`;
+    const h=corHex(),s=$('preview');let o=`<rect width="320" height="150" rx="12" fill="var(--linho-2)"/>`;
     o+=`<rect x="20" y="16" width="280" height="9" rx="4.5" fill="#A9805C"/>`;
     const xs=[70,110,150,190,230,270];
     xs.forEach((x,i)=>{o+=`<path d="M${x-12} 22 C ${x-12} 60, ${x+12} 60, ${x+12} 98 L ${x+8} 140" stroke="${h}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
