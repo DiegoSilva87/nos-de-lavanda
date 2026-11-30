@@ -127,48 +127,99 @@ section{scroll-margin-top:80px}
 @media (max-width:560px){.p-mesa,.p-casa,.p-bolsa,.p-deco{grid-column:span 12;min-height:360px}}
 
 
-/* CADEIRAS */
-.cadeiras{background:var(--linho-2)}
-.cad-intro{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,6vw,5.5rem);align-items:center;margin-bottom:clamp(3rem,7vw,5.5rem)}
-.cad-foto{border-radius:999px 999px 18px 18px;overflow:hidden;aspect-ratio:3/4;box-shadow:0 40px 80px -40px rgba(59,43,63,.45)}
-.cad-foto img{width:100%;height:100%;object-fit:cover}
-.cad-intro h2{font-size:clamp(2.8rem,5.6vw,4.6rem);margin:.8rem 0 .6rem}
-.cad-intro .lema{font-family:var(--display);font-size:clamp(1.35rem,2.2vw,1.7rem);color:var(--salvia);line-height:1.3;margin-bottom:1.4rem}
-.cad-intro p+p{margin-top:1rem}
-.atributos{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.9rem 1.6rem;margin-top:1.8rem;padding-top:1.6rem;border-top:1px solid color-mix(in srgb,var(--ameixa) 20%,transparent)}
-.atributos li{font-size:.95rem;padding-left:1.4rem;position:relative}
-.atributos li::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;border:1.5px solid var(--ameixa);border-radius:50%}
-.modelos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.2rem,3vw,2.4rem)}
-.modelo{background:var(--linho);border-radius:20px;padding:clamp(1rem,2vw,1.4rem);display:flex;flex-direction:column}
-.galeria{display:grid;grid-template-columns:1fr 92px;gap:.6rem}
-.galeria .principal{aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:var(--areia)}
-.galeria .principal img{width:100%;height:100%;object-fit:cover;transition:opacity .35s ease}
-.galeria .miniaturas{display:grid;gap:.6rem;align-content:start}
-.galeria .miniaturas button{all:unset;cursor:pointer;aspect-ratio:3/4;border-radius:10px;overflow:hidden;opacity:.55;transition:opacity .2s;outline-offset:2px}
-.galeria .miniaturas button[aria-pressed="true"],.galeria .miniaturas button:hover{opacity:1}
-.galeria .miniaturas button:focus-visible{outline:2px solid var(--ameixa)}
-.galeria .miniaturas img{width:100%;height:100%;object-fit:cover}
-.modelo h3{font-size:clamp(2rem,3.2vw,2.7rem);margin:1.3rem 0 .4rem}
-.modelo .desc{font-size:.98rem;max-width:46ch}
-.variantes{display:flex;flex-wrap:wrap;gap:.4rem;margin:1.2rem 0 1rem}
-.variantes button{all:unset;cursor:pointer;padding:.55rem 1rem;border-radius:999px;border:1px solid color-mix(in srgb,var(--ameixa) 35%,transparent);font-size:.85rem;color:var(--tinta);transition:all .2s}
-.variantes button[aria-pressed="true"]{background:var(--ameixa);border-color:var(--ameixa);color:var(--linho)}
-.variantes button:focus-visible{outline:2px solid var(--ameixa);outline-offset:2px}
-.ficha{display:grid;grid-template-columns:auto 1fr;gap:.45rem 1.2rem;font-size:.93rem;padding:1rem 0;border-top:1px solid color-mix(in srgb,var(--ameixa) 15%,transparent);border-bottom:1px solid color-mix(in srgb,var(--ameixa) 15%,transparent)}
-.ficha dt{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--salvia);padding-top:.2em}
-.ficha dd{font-variant-numeric:tabular-nums}
-.modelo .btn{margin-top:1.2rem;align-self:flex-start}
-.antes{margin-top:clamp(2.5rem,6vw,4rem);display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(1.5rem,5vw,4rem)}
-.antes h3{font-size:clamp(2rem,3.4vw,2.8rem)}
-.antes .nota{font-size:.88rem;color:var(--salvia);margin-top:1rem;max-width:40ch}
-.antes details{border-bottom:1px solid color-mix(in srgb,var(--ameixa) 18%,transparent)}
-.antes summary{cursor:pointer;list-style:none;padding:1.05rem 0;font-weight:500;display:flex;justify-content:space-between;gap:1rem}
-.antes summary::-webkit-details-marker{display:none}
-.antes summary::after{content:"+";font-family:var(--display);font-size:1.5rem;line-height:1;color:var(--ameixa);transition:transform .25s}
-.antes details[open] summary::after{transform:rotate(45deg)}
-.antes details p{padding:0 0 1.1rem;font-size:.96rem;max-width:62ch}
-@media (max-width:900px){.cad-intro,.antes{grid-template-columns:1fr}.modelos{grid-template-columns:1fr}.cad-foto{max-width:420px}}
-@media (max-width:480px){.atributos{grid-template-columns:1fr}.galeria{grid-template-columns:1fr 72px}}
+/* CARD DAS CADEIRAS (dentro de Peças que acolhem) */
+.p-cad{grid-column:span 12;min-height:440px;background:#17120F;color:#EFE6DA;display:grid;grid-template-columns:1.05fr .95fr;cursor:pointer;border:0;text-align:left;font:inherit;padding:0}
+.p-cad::after{display:none}
+.p-cad .txt{padding:clamp(1.8rem,4vw,3.4rem);display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1}
+.p-cad .txt::before{content:"";position:absolute;inset:14px;border:1px solid rgba(201,169,122,.35);border-radius:10px;border-right:0;border-top-right-radius:0;border-bottom-right-radius:0;pointer-events:none}
+.ouro{color:#C9A97A;font-size:.72rem;letter-spacing:.34em;text-transform:uppercase}
+.p-cad h3{color:#F4ECE1;font-size:clamp(2.6rem,5vw,4.4rem);margin:.9rem 0 .5rem}
+.p-cad .lema{font-family:var(--display);color:#CDBFAE;font-size:clamp(1.2rem,2vw,1.5rem);line-height:1.35}
+.p-cad .linha-modelos{display:flex;gap:1.4rem;margin:1.6rem 0 1.8rem;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:#CDBFAE}
+.p-cad .linha-modelos span+span::before{content:"·";margin-right:1.4rem;color:#C9A97A}
+.btn-ouro{display:inline-flex;align-items:center;gap:.8rem;align-self:flex-start;padding:1rem 1.6rem;border:1px solid #C9A97A;color:#E9D6B6;border-radius:999px;font:500 .76rem/1 var(--texto);letter-spacing:.2em;text-transform:uppercase;transition:background .3s,color .3s}
+.p-cad:hover .btn-ouro,.btn-ouro:hover{background:#C9A97A;color:#17120F}
+.p-cad .fotos{position:relative;overflow:hidden}
+.p-cad .fotos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.p-cad:hover .fotos img{transform:scale(1.04)}
+.p-cad .fotos::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#17120F 0%,rgba(23,18,15,0) 35%);z-index:1}
+.p-cad:focus-visible{outline:2px solid #C9A97A;outline-offset:4px}
+@media (max-width:760px){.p-cad{grid-template-columns:1fr}.p-cad .fotos{min-height:340px;order:-1}.p-cad .fotos::before{background:linear-gradient(0deg,#17120F 0%,rgba(23,18,15,0) 40%)}.p-cad .txt::before{border-right:1px solid rgba(201,169,122,.35);border-radius:10px}}
+
+/* CATÁLOGO (tela cheia) */
+.catalogo{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;background:#14100D;color:#E9E0D4;overflow-y:auto;overscroll-behavior:contain;z-index:100}
+.catalogo::backdrop{background:#14100D}
+.catalogo[open]{animation:abre .6s cubic-bezier(.2,.7,.2,1)}
+@keyframes abre{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.catalogo[open]{animation:none}}
+.catalogo h2,.catalogo h3{color:#F4ECE1}
+.cat-topo{position:sticky;top:0;z-index:2;background:rgba(20,16,13,.88);backdrop-filter:blur(10px);border-bottom:1px solid rgba(201,169,122,.18)}
+.cat-topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.9rem}
+.cat-topo img{height:40px;width:auto}
+.cat-topo .meio{font-size:.7rem;letter-spacing:.32em;text-transform:uppercase;color:#C9A97A}
+.fechar{all:unset;cursor:pointer;display:flex;align-items:center;gap:.6rem;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:#E9E0D4;padding:.6rem .9rem;border-radius:999px;border:1px solid rgba(233,224,212,.25)}
+.fechar:hover{border-color:#C9A97A;color:#C9A97A}.fechar:focus-visible{outline:2px solid #C9A97A;outline-offset:2px}
+@media (max-width:640px){.cat-topo .meio{display:none}}
+.cat-capa{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,6vw,5rem);align-items:center;padding-block:clamp(3rem,7vw,6rem)}
+.cat-capa h2{font-size:clamp(3.4rem,8vw,7rem);line-height:.95;margin:1.2rem 0 1.4rem}
+.cat-capa .lema{font-family:var(--display);font-size:clamp(1.4rem,2.4vw,1.9rem);color:#CDBFAE;line-height:1.3;margin-bottom:1.8rem}
+.cat-capa p{max-width:52ch;color:#CFC4B6}
+.cat-capa p+p{margin-top:1rem}
+.cat-capa figure{border-radius:999px 999px 14px 14px;overflow:hidden;aspect-ratio:3/4;outline:1px solid rgba(201,169,122,.4);outline-offset:10px}
+.cat-capa figure img{width:100%;height:100%;object-fit:cover}
+.fio-ouro{height:1px;background:linear-gradient(90deg,transparent,#C9A97A 20%,#C9A97A 80%,transparent);opacity:.5}
+.cat-atrib{display:grid;grid-template-columns:repeat(4,1fr);padding-block:2.2rem}
+.cat-atrib div{padding:0 1.4rem;border-left:1px solid rgba(201,169,122,.25);font-size:.95rem;color:#DCD1C3}
+.cat-atrib div:first-child{border-left:0;padding-left:0}
+.cat-atrib b{display:block;font-family:var(--display);font-weight:400;font-size:1.5rem;color:#C9A97A;margin-bottom:.3rem}
+@media (max-width:860px){.cat-capa{grid-template-columns:1fr}.cat-capa figure{max-width:420px}.cat-atrib{grid-template-columns:1fr 1fr;row-gap:1.6rem}.cat-atrib div:nth-child(3){border-left:0;padding-left:0}}
+.cat-abas{display:flex;justify-content:center;gap:clamp(1.5rem,5vw,4rem);padding-block:clamp(2.5rem,6vw,4rem) 1rem}
+.cat-abas button{all:unset;cursor:pointer;font-family:var(--display);font-size:clamp(1.8rem,4vw,3rem);color:#6F6457;transition:color .3s;position:relative;padding-bottom:.4rem}
+.cat-abas button small{display:block;font-family:var(--texto);font-size:.68rem;letter-spacing:.32em;text-transform:uppercase;color:inherit;margin-bottom:.4rem;text-align:center}
+.cat-abas button[aria-selected="true"]{color:#F4ECE1}
+.cat-abas button[aria-selected="true"]::after{content:"";position:absolute;left:20%;right:20%;bottom:0;height:1px;background:#C9A97A}
+.cat-abas button:focus-visible{outline:2px solid #C9A97A;outline-offset:6px}
+.cat-modelo{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(2rem,5vw,4.5rem);align-items:start;padding-block:2rem clamp(3rem,7vw,5rem)}
+.cat-gal{display:grid;grid-template-columns:1fr 96px;gap:.8rem}
+.cat-gal .principal{aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:#221B16}
+.cat-gal .principal img{width:100%;height:100%;object-fit:cover;transition:opacity .4s ease}
+.cat-gal .minis{display:grid;gap:.8rem;align-content:start}
+.cat-gal .minis button{all:unset;cursor:pointer;aspect-ratio:3/4;border-radius:4px;overflow:hidden;opacity:.4;transition:opacity .25s;outline:1px solid transparent;outline-offset:3px}
+.cat-gal .minis button[aria-pressed="true"]{opacity:1;outline-color:#C9A97A}
+.cat-gal .minis button:hover{opacity:.9}
+.cat-gal .minis button:focus-visible{outline:2px solid #C9A97A}
+.cat-gal .minis img{width:100%;height:100%;object-fit:cover}
+.cat-info{position:sticky;top:90px}
+.cat-info h3{font-size:clamp(2.6rem,4.6vw,3.8rem);margin:.6rem 0 1rem}
+.cat-info .desc{color:#CFC4B6;max-width:44ch}
+.cat-var{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.8rem 0 1.4rem}
+.cat-var button{all:unset;cursor:pointer;padding:.65rem 1.1rem;border-radius:999px;border:1px solid rgba(233,224,212,.28);font-size:.85rem;color:#E9E0D4;transition:all .25s}
+.cat-var button[aria-pressed="true"]{background:#C9A97A;border-color:#C9A97A;color:#17120F}
+.cat-var button:focus-visible{outline:2px solid #C9A97A;outline-offset:2px}
+.cat-ficha{display:grid;grid-template-columns:auto 1fr;font-size:.95rem}
+.cat-ficha dt,.cat-ficha dd{padding:.75rem 0;border-top:1px solid rgba(201,169,122,.2)}
+.cat-ficha dt{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:#C9A97A;padding-right:1.6rem;padding-top:.95rem}
+.cat-ficha dd{font-variant-numeric:tabular-nums;color:#EFE6DA}
+.btn-ouro-cheio{display:inline-flex;align-items:center;gap:.7rem;margin-top:1.8rem;padding:1.1rem 1.7rem;border-radius:999px;background:#C9A97A;color:#17120F;text-decoration:none;font:500 .76rem/1 var(--texto);letter-spacing:.2em;text-transform:uppercase;transition:background .3s,transform .3s}
+.btn-ouro-cheio:hover{background:#E0C79E;transform:translateY(-2px)}
+.btn-ouro-cheio svg{width:18px;height:18px}
+@media (max-width:900px){.cat-modelo{grid-template-columns:1fr}.cat-info{position:static}}
+@media (max-width:480px){.cat-gal{grid-template-columns:1fr 70px}}
+.cat-antes{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(1.5rem,5vw,4rem);padding-block:clamp(3rem,7vw,5rem)}
+.cat-antes h3{font-size:clamp(2.2rem,3.6vw,3rem);margin-top:.8rem}
+.cat-antes .nota{font-size:.86rem;color:#9E9284;margin-top:1.2rem;max-width:42ch}
+.cat-antes details{border-bottom:1px solid rgba(201,169,122,.22)}
+.cat-antes summary{cursor:pointer;list-style:none;padding:1.15rem 0;display:flex;justify-content:space-between;gap:1rem;font-weight:400;letter-spacing:.04em}
+.cat-antes summary::-webkit-details-marker{display:none}
+.cat-antes summary::after{content:"+";font-family:var(--display);font-size:1.6rem;line-height:1;color:#C9A97A;transition:transform .3s}
+.cat-antes details[open] summary::after{transform:rotate(45deg)}
+.cat-antes summary:focus-visible{outline:2px solid #C9A97A;outline-offset:2px}
+.cat-antes details p{padding:0 0 1.2rem;color:#CFC4B6;max-width:62ch;font-size:.96rem}
+@media (max-width:860px){.cat-antes{grid-template-columns:1fr}}
+.cat-fim{text-align:center;padding-block:clamp(3rem,7vw,5rem) clamp(4rem,8vw,6rem)}
+.cat-fim h3{font-size:clamp(2.2rem,4.4vw,3.6rem);max-width:18ch;margin:1rem auto 0}
+.cat-fim .btn-ouro-cheio{margin-top:2rem}
+body.travado{overflow:hidden}
 
 /* VITRINE DE BOLSAS */
 .vitrine{background:var(--linho-2)}
@@ -279,7 +330,7 @@ footer .base{grid-column:1/-1;border-top:1px solid rgba(249,245,242,.12);padding
     <a class="logo" href="#inicio" aria-label="Nós de Lavanda Ateliê, início"><img src="img/logo.png" alt="Nós de Lavanda Ateliê"></a>
     <ul>
       <li><a href="#colecoes">Peças</a></li>
-      <li><a href="#cadeiras">Cadeiras</a></li>
+      <li><a href="#cadeiras" data-abre-catalogo>Cadeiras</a></li>
       <li><a href="#atelie">O ateliê</a></li>
       <li><a href="#como-funciona">Como funciona</a></li>
       <li><a href="#cuidados">Cuidados</a></li>
@@ -329,6 +380,16 @@ footer .base{grid-column:1/-1;border-top:1px solid rgba(249,245,242,.12);padding
       <p>Nada fica pronto na prateleira. Cada linha abaixo é um ponto de partida: tamanho, cor do fio e acabamento são combinados com você.</p>
     </div>
     <div class="colecoes">
+      <button type="button" class="peca p-cad" data-abre-catalogo aria-haspopup="dialog">
+        <span class="txt">
+          <span class="ouro">Coleção assinada · Catálogo</span>
+          <h3>Cadeiras de Macramê</h3>
+          <span class="lema">Design que impressiona.<br>Conforto que convida a ficar.</span>
+          <span class="linha-modelos"><span>Imperial</span><span>Imperatriz</span></span>
+          <span class="btn-ouro">Abrir o catálogo <span aria-hidden="true">→</span></span>
+        </span>
+        <span class="fotos"><img src="img/cadeira-ambiente.jpg" alt="Cadeira de macramê suspensa em uma varanda" loading="lazy"></span>
+      </button>
       <article class="peca p-lum">
         <img src="img/luminaria-acesa.jpg" alt="Luminária de macramê acesa" loading="lazy">
         <div class="info"><h3>Luminárias</h3><p>Luz filtrada pelos nós. Pendentes e cúpulas no tamanho do seu ambiente.</p><button type="button" data-peca="Luminária">Encomendar uma luminária</button></div>
@@ -349,45 +410,6 @@ footer .base{grid-column:1/-1;border-top:1px solid rgba(249,245,242,.12);padding
         <img src="img/casamento.jpg" alt="Cerimônia de casamento decorada com macramê ao pôr do sol" loading="lazy">
         <div class="info"><h3>Casamento</h3><p>Arcos, lanternas e detalhes para o grande dia.</p><button type="button" data-peca="Casamento / evento">Falar sobre meu evento</button></div>
       </article>
-    </div>
-  </div>
-</section>
-
-<section class="secao cadeiras" id="cadeiras">
-  <div class="wrap">
-    <div class="cad-intro">
-      <div class="cad-foto"><img src="img/cadeira-ambiente.jpg" alt="Cadeira de macramê suspensa cor cru em uma varanda, ao lado de luminárias de macramê" loading="lazy"></div>
-      <div>
-        <p class="eyebrow">Coleção assinada · Catálogo</p>
-        <h2>Cadeiras de Macramê</h2>
-        <p class="lema">Design que impressiona.<br>Conforto que convida a ficar.</p>
-        <p>A casa merece espaços que convidem a desacelerar: um canto para ler um livro, descansar ou deixar o tempo passar sem pressa. É desse olhar que nasce a coleção de cadeiras do Nós de Lavanda, que une arte têxtil e sofisticação em peças de design autoral.</p>
-        <p>Cada cadeira é resultado de um processo inteiramente manual, com materiais de alta qualidade e acabamento de alto padrão. Peças imponentes que assumem o protagonismo de salas, quartos, varandas e espaços comerciais, sem perder o acolhimento.</p>
-        <ul class="atributos">
-          <li>Tramas e tasséis feitos à mão</li>
-          <li>Aros reforçados</li>
-          <li>Alças com cabos e sapatilhas de aço</li>
-          <li>Algodão ou corda náutica com proteção UV</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="modelos" id="modelos"></div>
-
-    <div class="antes">
-      <div>
-        <p class="eyebrow">Antes de encomendar</p>
-        <h3>O que saber sobre a sua cadeira</h3>
-        <p class="nota">A produção e a venda das cadeiras são realizadas de forma independente pela artista têxtil Tanyeska Pereira, do ateliê Nós de Lavanda. Por serem peças artesanais, produzidas manualmente por diferentes profissionais, podem ocorrer variações naturais de acabamento, medidas, tonalidades e tramas em relação às fotos.</p>
-      </div>
-      <div>
-        <details><summary>Personalização</summary><p>As cadeiras podem ser produzidas em outras cores mediante consulta prévia e disponibilidade de matéria-prima. Alguns modelos também permitem ajustes nas dimensões e no comprimento das alças. As possibilidades são alinhadas antes da encomenda, respeitando a estrutura e as características de cada modelo.</p></details>
-        <details><summary>Medidas e espaço disponível</summary><p>Antes de encomendar, confira as dimensões da cadeira e as medidas do local onde ela será instalada, considerando a altura do ponto de fixação e o espaço livre ao redor. Alterações de tamanho, material ou acabamento podem modificar o valor e o prazo de produção.</p></details>
-        <details><summary>Instalação</summary><p>A instalação deve ser realizada por profissional qualificado, que deverá avaliar o local e definir o sistema de fixação adequado. A capacidade de carga e as orientações de uso de cada modelo devem ser confirmadas com a profissional responsável pela produção antes da compra.</p></details>
-        <details><summary>Itens não inclusos</summary><p>Almofadas, mantas, suportes de chão e demais acessórios usados nas fotos não acompanham as cadeiras, salvo quando especificado na descrição do produto. Acessórios de fixação e o serviço de instalação não estão incluídos.</p></details>
-        <details><summary>Produção artesanal e prazo</summary><p>Cada cadeira é feita à mão e exige tempo dedicado às tramas, à montagem e ao acabamento. O prazo de produção e entrega é alinhado diretamente na conversa, considerando o modelo, a quantidade e as personalizações.</p></details>
-        <details><summary>Exclusividade</summary><p>Por serem feitas à mão, as cadeiras podem apresentar pequenas variações nas medidas e nos detalhes das tramas. As tonalidades também podem variar conforme o lote do cordão e a tela em que as fotos são vistas. Essas particularidades fazem parte do processo artesanal, sem comprometer as características acordadas na encomenda.</p></details>
-      </div>
     </div>
   </div>
 </section>
@@ -510,11 +532,79 @@ footer .base{grid-column:1/-1;border-top:1px solid rgba(249,245,242,.12);padding
     </div>
     <div>
       <h4>Peças</h4>
-      <a href="#cadeiras">Cadeiras de macramê</a><a href="#colecoes">Luminárias</a><a href="#colecoes">Mesa posta</a><a href="#colecoes">Bolsas</a><a href="#colecoes">Decoração</a><a href="#colecoes">Casamento</a>
+      <a href="#cadeiras" data-abre-catalogo>Cadeiras de macramê</a><a href="#colecoes">Luminárias</a><a href="#colecoes">Mesa posta</a><a href="#colecoes">Bolsas</a><a href="#colecoes">Decoração</a><a href="#colecoes">Casamento</a>
     </div>
     <div class="base"><span>© 2026 Nós de Lavanda Ateliê · Tanyeska Pereira</span><span>Feito à mão, nó por nó.</span></div>
   </div>
 </footer>
+
+<dialog class="catalogo" id="catalogo" aria-labelledby="cat-titulo">
+  <div class="cat-topo"><div class="wrap">
+    <img src="img/logo-claro.png" alt="Nós de Lavanda Ateliê">
+    <span class="meio">Catálogo · Cadeiras de Macramê</span>
+    <button type="button" class="fechar" id="cat-fechar">Fechar <span aria-hidden="true">✕</span></button>
+  </div></div>
+
+  <div class="wrap">
+    <div class="cat-capa">
+      <div>
+        <span class="ouro">Coleção assinada por Tanyeska Pereira, artista têxtil</span>
+        <h2 id="cat-titulo">Cadeiras de Macramê</h2>
+        <p class="lema">Design que impressiona.<br>Conforto que convida a ficar.</p>
+        <p>A casa merece espaços que convidem a desacelerar: um lugar para ler um livro, descansar ou simplesmente deixar o tempo passar sem pressa. É desse olhar que nasce o conceito Nós de Lavanda, uma assinatura que une arte têxtil e sofisticação em cadeiras de design autoral.</p>
+        <p>Cada cadeira é resultado de um processo inteiramente manual, com materiais de alta qualidade e acabamento de alto padrão. O cuidado aparece em cada nó e se estende à estrutura.</p>
+      </div>
+      <figure><img src="img/cadeira-ambiente.jpg" alt="Cadeira de macramê cor cru suspensa em uma varanda, ao lado de luminárias de macramê"></figure>
+    </div>
+    <div class="fio-ouro"></div>
+    <div class="cat-atrib">
+      <div><b>Feita à mão</b>Tramas e tasséis feitos à mão, nó por nó.</div>
+      <div><b>Estrutura</b>Aros reforçados para o uso do dia a dia.</div>
+      <div><b>Fixação</b>Alças com cabos e sapatilhas de aço.</div>
+      <div><b>Materiais</b>Algodão 100% ou corda náutica com proteção UV.</div>
+    </div>
+    <div class="fio-ouro"></div>
+
+    <div class="cat-abas" role="tablist" aria-label="Modelos">
+      <button type="button" role="tab" id="aba-0" aria-controls="cat-modelo" aria-selected="true"><small>Modelo I</small>Imperial</button>
+      <button type="button" role="tab" id="aba-1" aria-controls="cat-modelo" aria-selected="false"><small>Modelo II</small>Imperatriz</button>
+    </div>
+    <div class="cat-modelo" id="cat-modelo" role="tabpanel">
+      <div class="cat-gal"><div class="principal"><img id="cat-foto" alt=""></div><div class="minis" id="cat-minis"></div></div>
+      <div class="cat-info">
+        <span class="ouro" id="cat-num"></span>
+        <h3 id="cat-nome"></h3>
+        <p class="desc" id="cat-desc"></p>
+        <div class="cat-var" id="cat-var" role="group" aria-label="Material"></div>
+        <dl class="cat-ficha" id="cat-ficha"></dl>
+        <a class="btn-ouro-cheio" id="cat-cta" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg> Consultar esta cadeira</a>
+      </div>
+    </div>
+    <div class="fio-ouro"></div>
+
+    <div class="cat-antes">
+      <div>
+        <span class="ouro">Antes de encomendar</span>
+        <h3>O que saber sobre a sua cadeira</h3>
+        <p class="nota">A produção e a venda são realizadas de forma independente pela artista têxtil Tanyeska Pereira, do ateliê Nós de Lavanda. Por serem peças artesanais, produzidas manualmente por diferentes profissionais, podem ocorrer variações naturais de acabamento, medidas, tonalidades e tramas em relação às imagens.</p>
+      </div>
+      <div>
+        <details><summary>Personalização</summary><p>As cadeiras podem ser produzidas em outras cores mediante consulta prévia e disponibilidade de matéria-prima. Alguns modelos também permitem ajustes nas dimensões e no comprimento das alças. As possibilidades são alinhadas antes da encomenda, respeitando a estrutura e as características de cada modelo.</p></details>
+        <details><summary>Medidas e espaço disponível</summary><p>Antes de encomendar, confira as dimensões da cadeira e as medidas do local onde ela será instalada, considerando a altura do ponto de fixação e o espaço livre ao redor. Alterações de tamanho, material ou acabamento podem modificar o valor e o prazo de produção.</p></details>
+        <details><summary>Instalação</summary><p>A instalação deve ser realizada por profissional qualificado, que deverá avaliar o local e definir o sistema de fixação adequado. A capacidade de carga e as orientações de uso de cada modelo devem ser confirmadas com a profissional responsável pela produção antes da compra.</p></details>
+        <details><summary>Itens não inclusos</summary><p>Almofadas, mantas, suportes de chão e demais acessórios usados nas fotos não acompanham as cadeiras, salvo quando especificado na descrição do produto. Acessórios de fixação e o serviço de instalação não estão incluídos.</p></details>
+        <details><summary>Produção artesanal e prazo</summary><p>Cada cadeira é feita à mão e exige tempo dedicado às tramas, à montagem e ao acabamento. O prazo de produção e entrega é alinhado diretamente com a profissional responsável, considerando o modelo, a quantidade e as personalizações.</p></details>
+        <details><summary>Exclusividade</summary><p>Por serem feitas à mão, as cadeiras podem apresentar pequenas variações nas medidas e nos detalhes das tramas. As tonalidades também podem variar conforme o lote do cordão e a tela em que as fotos são vistas. Essas particularidades fazem parte do processo artesanal, sem comprometer as características acordadas na encomenda.</p></details>
+      </div>
+    </div>
+    <div class="fio-ouro"></div>
+    <div class="cat-fim">
+      <span class="ouro">Porque o luxo também está em ter um lugar que convida você a ficar</span>
+      <h3>Vamos encontrar a cadeira certa para o seu espaço?</h3>
+      <a class="btn-ouro-cheio" id="cat-cta-fim" href="https://wa.me/5535984535556" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg> Falar com o ateliê</a>
+    </div>
+  </div>
+</dialog>
 
 <a class="zap" href="https://wa.me/5535984535556" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
@@ -622,47 +712,67 @@ footer .base{grid-column:1/-1;border-top:1px solid rgba(249,245,242,.12);padding
 })();
 
 
-/* ---------- Cadeiras: modelos, variantes e ficha técnica ---------- */
+/* ---------- Catálogo das cadeiras ---------- */
 (function(){
   const ZAP='5535984535556';
-  const modelos=[
-    {nome:'Imperial',desc:'Um único aro e tramas feitas à mão, com acabamento rico em tasséis que valoriza o contorno da peça. Imponente num canto de leitura em casa ou no acolhimento de lojas e restaurantes.',
+  const M=[
+    {nome:'Imperial',num:'Modelo I · Um aro',desc:'Estrutura com um único aro e tramas feitas à mão em macramê, unindo luxo e conforto em um design imponente. O acabamento rico em tasséis valoriza o contorno da peça. Um lugar para sentar e relaxar, num canto de leitura em casa ou no acolhimento de lojas e restaurantes.',
      var:[
-      {rot:'Cordão de algodão',img:['imperial-algodao','imperial-algodao-detalhe'],ficha:[['Material','Cordão 100% algodão'],['Assento','75 cm de diâmetro'],['Altura total','2,20 m, personalizável'],['Cor','Off-white; outras cores sob consulta']]},
-      {rot:'Corda náutica',img:['imperial-nautica','imperial-nautica-detalhe'],ficha:[['Material','Corda náutica com proteção UV'],['Assento','75 cm de diâmetro'],['Altura total','2,20 m, personalizável'],['Cor','Azul-marinho; outras cores sob consulta']]}
-     ]},
-    {nome:'Imperatriz',desc:'Design autoral com dois aros, que cria uma forma ampla e mais espaço para se acomodar. Espaçosa e convidativa, para a sala, a varanda coberta ou uma pausa sem pressa.',
+      {rot:'Cordão de algodão',img:['imperial-algodao','imperial-algodao-detalhe'],ficha:[['Material','Cordão 100% algodão'],['Assento','75 cm de diâmetro'],['Altura total','2,20 m, com possibilidade de personalização'],['Cor','Off-white; outras cores mediante consulta']]},
+      {rot:'Corda náutica',img:['imperial-nautica','imperial-nautica-detalhe'],ficha:[['Material','Corda náutica com proteção UV'],['Assento','75 cm de diâmetro'],['Altura total','2,20 m, com possibilidade de personalização'],['Cor','Azul-marinho; outras cores mediante consulta']]}]},
+    {nome:'Imperatriz',num:'Modelo II · Dois aros',desc:'Design autoral com dois aros, que cria uma forma ampla e oferece mais espaço para se acomodar. Os tasséis acompanham o contorno da peça. Espaçosa e convidativa, para uma sala, uma varanda coberta ou uma pausa sem pressa.',
      var:[
-      {rot:'Cordão de algodão',img:['imperatriz-algodao','imperatriz-sapatilha','imperatriz-algodao-detalhe'],ficha:[['Material','Cordão 100% algodão'],['Diâmetro total','80 cm'],['Assento','60 cm de diâmetro'],['Altura total','2,20 m, personalizável'],['Cor','Off-white; outras cores sob consulta']]},
-      {rot:'Cordão náutico',img:['imperatriz-nautica','imperatriz-nautica-detalhe'],ficha:[['Material','Cordão náutico com proteção UV'],['Diâmetro total','80 cm'],['Assento','60 cm de diâmetro'],['Altura total','2,20 m, personalizável'],['Cor','Areia; outras cores sob consulta']]},
-      {rot:'Náutico minimalista',img:['imperatriz-minimalista','imperatriz-minimalista-detalhe'],ficha:[['Material','Cordão náutico com proteção UV'],['Acabamento','Minimalista'],['Diâmetro total','80 cm'],['Assento','60 cm de diâmetro'],['Altura total','2,20 m, personalizável'],['Cor','Areia; outras cores sob consulta']]}
-     ]}
+      {rot:'Cordão de algodão',img:['imperatriz-algodao','imperatriz-sapatilha','imperatriz-algodao-detalhe'],ficha:[['Material','Cordão 100% algodão'],['Diâmetro total','80 cm'],['Assento','60 cm de diâmetro'],['Altura total','2,20 m, com possibilidade de personalização'],['Cor','Off-white; outras cores mediante consulta']]},
+      {rot:'Cordão náutico',img:['imperatriz-nautica','imperatriz-nautica-detalhe'],ficha:[['Material','Cordão náutico com proteção UV'],['Diâmetro total','80 cm'],['Assento','60 cm de diâmetro'],['Altura total','2,20 m, com possibilidade de personalização'],['Cor','Areia; outras cores mediante consulta']]},
+      {rot:'Náutico minimalista',img:['imperatriz-minimalista','imperatriz-minimalista-detalhe'],ficha:[['Material','Cordão náutico com proteção UV'],['Acabamento','Minimalista'],['Diâmetro total','80 cm'],['Assento','60 cm de diâmetro'],['Altura total','2,20 m, com possibilidade de personalização'],['Cor','Areia; outras cores mediante consulta']]}]}
   ];
-  const alvo=document.getElementById('modelos');
-  modelos.forEach((m,mi)=>{
-    const el=document.createElement('article');el.className='modelo';
-    el.innerHTML=`<div class="galeria"><div class="principal"><img alt=""></div><div class="miniaturas"></div></div>
-      <h3>Cadeira ${m.nome}</h3><p class="desc">${m.desc}</p>
-      <div class="variantes" role="group" aria-label="Material da cadeira ${m.nome}"></div>
-      <dl class="ficha"></dl>
-      <a class="btn btn-cheio" target="_blank" rel="noopener">Consultar valores e prazo</a>`;
-    alvo.appendChild(el);
-    const img=el.querySelector('.principal img'),mini=el.querySelector('.miniaturas'),vs=el.querySelector('.variantes'),fi=el.querySelector('.ficha'),cta=el.querySelector('.btn');
-    function foto(src,alt){if(!img.getAttribute('src')){img.src='img/'+src+'.jpg';img.alt=alt;return}img.style.opacity=0;const n=new Image();n.onload=()=>{img.src=n.src;img.alt=alt;img.style.opacity=1};n.src='img/'+src+'.jpg'}
-    function variante(i){
-      const v=m.var[i];
-      vs.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
-      const alt=`Cadeira ${m.nome} em ${v.rot.toLowerCase()}`;
-      foto(v.img[0],alt);
-      mini.innerHTML=v.img.map((s,k)=>`<button type="button" aria-pressed="${k===0}" aria-label="Foto ${k+1} de ${v.img.length}"><img src="img/${s}.jpg" alt="" loading="lazy"></button>`).join('');
-      mini.querySelectorAll('button').forEach((b,k)=>b.addEventListener('click',()=>{mini.querySelectorAll('button').forEach((x,y)=>x.setAttribute('aria-pressed',String(y===k)));foto(v.img[k],alt+', detalhe')}));
-      fi.innerHTML=v.ficha.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
-      const msg=`Olá, Tanyeska! Vi no site a Cadeira ${m.nome} (${v.rot.toLowerCase()}) e gostaria de saber valores, cores disponíveis e prazo.`;
-      cta.href=`https://wa.me/${ZAP}?text=${encodeURIComponent(msg)}`;
-    }
-    m.var.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.textContent=v.rot;b.addEventListener('click',()=>variante(i));vs.appendChild(b)});
+  const $=id=>document.getElementById(id);
+  const dlg=$('catalogo'),foto=$('cat-foto'),abas=[$('aba-0'),$('aba-1')];
+  let mi=0;
+  function trocaFoto(src,alt){
+    if(!foto.getAttribute('src')){foto.src='img/'+src+'.jpg';foto.alt=alt;return}
+    foto.style.opacity=0;const n=new Image();n.onload=()=>{foto.src=n.src;foto.alt=alt;foto.style.opacity=1};n.src='img/'+src+'.jpg';
+  }
+  function variante(vi){
+    const m=M[mi],v=m.var[vi],alt=`Cadeira ${m.nome} em ${v.rot.toLowerCase()}`;
+    $('cat-var').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===vi)));
+    trocaFoto(v.img[0],alt);
+    const mn=$('cat-minis');
+    mn.innerHTML=v.img.map((s,k)=>`<button type="button" aria-pressed="${k===0}" aria-label="Ver foto ${k+1} de ${v.img.length}"><img src="img/${s}.jpg" alt=""></button>`).join('');
+    mn.querySelectorAll('button').forEach((b,k)=>b.addEventListener('click',()=>{mn.querySelectorAll('button').forEach((x,y)=>x.setAttribute('aria-pressed',String(y===k)));trocaFoto(v.img[k],alt)}));
+    $('cat-ficha').innerHTML=v.ficha.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
+    const msg=`Olá, Tanyeska! Vi no catálogo do site a Cadeira ${m.nome} (${v.rot.toLowerCase()}) e gostaria de saber valores, cores disponíveis e prazo.`;
+    $('cat-cta').href=`https://wa.me/${ZAP}?text=${encodeURIComponent(msg)}`;
+  }
+  function modelo(i){
+    mi=i;const m=M[i];
+    abas.forEach((a,j)=>{a.setAttribute('aria-selected',String(j===i));a.tabIndex=j===i?0:-1});
+    $('cat-num').textContent=m.num;$('cat-nome').textContent='Cadeira '+m.nome;$('cat-desc').textContent=m.desc;
+    $('cat-var').innerHTML='';
+    m.var.forEach((v,k)=>{const b=document.createElement('button');b.type='button';b.textContent=v.rot;b.addEventListener('click',()=>variante(k));$('cat-var').appendChild(b)});
     variante(0);
-  });
+  }
+  abas.forEach((a,i)=>{a.addEventListener('click',()=>modelo(i));a.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=(i+1)%2;abas[n].focus();modelo(n)}})});
+  const msgFim=`Olá, Tanyeska! Vi o catálogo de cadeiras de macramê no site e quero ajuda para escolher a cadeira certa para o meu espaço.`;
+  $('cat-cta-fim').href=`https://wa.me/${ZAP}?text=${encodeURIComponent(msgFim)}`;
+  modelo(0);
+
+  function abrir(){
+    if(dlg.open)return;
+    try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}
+    dlg.scrollTop=0;document.body.classList.add('travado');
+    if(location.hash!=='#cadeiras'){try{history.replaceState(null,'','#cadeiras')}catch(e){}}
+  }
+  function fechar(){
+    if(dlg.open){try{dlg.close()}catch(e){dlg.removeAttribute('open')}}
+    document.body.classList.remove('travado');
+    if(location.hash==='#cadeiras'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+  }
+  document.querySelectorAll('[data-abre-catalogo]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();abrir()}));
+  $('cat-fechar').addEventListener('click',fechar);
+  dlg.addEventListener('close',()=>{document.body.classList.remove('travado');if(location.hash==='#cadeiras'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}});
+  addEventListener('hashchange',()=>{if(location.hash==='#cadeiras')abrir()});
+  if(location.hash==='#cadeiras')abrir();
 })();
 
 /* ---------- Desenhe sua encomenda ---------- */
