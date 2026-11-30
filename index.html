@@ -53,6 +53,27 @@ h1,h2,h3{font-family:var(--display);font-weight:400;color:var(--ameixa);text-wra
 .previa button[aria-pressed="true"]{background:#F9F5F2;color:#1F1B1E}
 .previa button:focus-visible{outline:2px solid #C9A27C;outline-offset:2px}
 
+
+/* HERO COM VÍDEO (teste) */
+.hero{position:relative}
+.hero-video,.hero-veu{display:none}
+:root[data-hero="video"] .hero{min-height:min(88vh,860px);display:flex;align-items:center;overflow:hidden;isolation:isolate;padding-block:clamp(4rem,10vw,7rem)}
+:root[data-hero="video"] .hero-video{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%;z-index:-2}
+:root[data-hero="video"] .hero-veu{display:block;position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(28,20,16,.82) 0%,rgba(28,20,16,.55) 45%,rgba(28,20,16,.15) 100%),linear-gradient(0deg,rgba(28,20,16,.45),transparent 40%)}
+:root[data-hero="video"] .hero .wrap{grid-template-columns:1fr}
+:root[data-hero="video"] .composicao{display:none}
+:root[data-hero="video"] .hero h1{color:#F9F5F2}
+:root[data-hero="video"] .hero h1 em{color:#E6C7A8}
+:root[data-hero="video"] .hero .eyebrow{color:rgba(249,245,242,.8)}
+:root[data-hero="video"] .hero p.lead{color:rgba(249,245,242,.9)}
+:root[data-hero="video"] .hero .btn-cheio{background:#F9F5F2;color:var(--ameixa);border-color:#F9F5F2}
+:root[data-hero="video"] .hero .btn-cheio:hover{background:#fff}
+:root[data-hero="video"] .hero .btn-linha{color:#F9F5F2;border-color:rgba(249,245,242,.7)}
+:root[data-hero="video"] .hero .btn-linha:hover{background:#F9F5F2;color:var(--ameixa)}
+:root[data-hero="video"] .assinatura{color:rgba(249,245,242,.8)}
+@media (max-width:760px){:root[data-hero="video"] .hero-veu{background:linear-gradient(0deg,rgba(28,20,16,.85) 0%,rgba(28,20,16,.55) 55%,rgba(28,20,16,.3) 100%)}:root[data-hero="video"] .hero{align-items:flex-end;min-height:86svh}}
+.previa .rotulo{opacity:.7;font-size:.8rem}
+
 /* NAV */
 .nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--linho) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid color-mix(in srgb,var(--ameixa) 10%,transparent)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding-block:.8rem}
@@ -322,6 +343,11 @@ footer .base{grid-column:1/-1;border-top:1px solid rgba(249,245,242,.12);padding
       <button type="button" data-paleta="lavanda" aria-pressed="true"><i style="background:#68486D"></i>01 · Lavanda</button>
       <button type="button" data-paleta="terrosa" aria-pressed="false"><i style="background:#C9A27C"></i>02 · Terrosa</button>
     </div>
+    <span class="rotulo">Abertura:</span>
+    <div class="opcoes">
+      <button type="button" data-hero="video" aria-pressed="true">Vídeo</button>
+      <button type="button" data-hero="fotos" aria-pressed="false">Fotos</button>
+    </div>
   </div>
 </div>
 
@@ -340,6 +366,8 @@ footer .base{grid-column:1/-1;border-top:1px solid rgba(249,245,242,.12);padding
 </nav>
 
 <header class="hero" id="inicio">
+  <video class="hero-video" id="hero-video" muted loop playsinline preload="none" poster="img/hero-video-poster.jpg" aria-hidden="true"><source src="video/hero-luminarias.mp4" type="video/mp4"></video>
+  <div class="hero-veu" aria-hidden="true"></div>
   <div class="wrap">
     <div>
       <p class="eyebrow sobe">Ateliê de macramê · peças sob encomenda</p>
@@ -611,9 +639,23 @@ footer .base{grid-column:1/-1;border-top:1px solid rgba(249,245,242,.12);padding
 </a>
 
 <script>
+/* ---------- Abertura: vídeo ou fotos (prévia) ---------- */
+(function(){
+  const bts=document.querySelectorAll('.previa button[data-hero]'),v=document.getElementById('hero-video');
+  const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function aplica(h){
+    document.documentElement.dataset.hero=h;
+    bts.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.hero===h)));
+    if(h==='video'&&!reduz){v.preload='auto';const p=v.play();if(p)p.catch(()=>{})}else v.pause();
+    try{localStorage.setItem('ndl-hero',h)}catch(e){}
+  }
+  bts.forEach(b=>b.addEventListener('click',()=>aplica(b.dataset.hero)));
+  let ini='video';try{ini=localStorage.getItem('ndl-hero')||'video'}catch(e){}
+  aplica(ini);
+})();
 /* ---------- Troca de paleta (prévia) ---------- */
 (function(){
-  const bts=document.querySelectorAll('.previa button');
+  const bts=document.querySelectorAll('.previa button[data-paleta]');
   function aplica(p){
     if(p==='terrosa')document.documentElement.dataset.paleta='terrosa'; else delete document.documentElement.dataset.paleta;
     bts.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.paleta===(p||'lavanda'))));
