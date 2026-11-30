@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nós de Lavanda Ateliê</title>
-<meta name="description" content="Peças artesanais em macramê feitas à mão e sob encomenda por Tanyeska Pereira: luminárias, mesa posta, bolsas, decoração e casamentos.">
+<title>Nós de Lavanda Ateliê · Macramê e cadeiras de macramê sob encomenda</title>
+<meta name="description" content="Macramê artesanal sob encomenda pela artista têxtil Tanyeska Pereira: cadeiras de macramê suspensas, luminárias, mesa posta, bolsas, decoração e casamentos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -126,6 +126,50 @@ section{scroll-margin-top:80px}
 }
 @media (max-width:560px){.p-mesa,.p-casa,.p-bolsa,.p-deco{grid-column:span 12;min-height:360px}}
 
+
+/* CADEIRAS */
+.cadeiras{background:var(--linho-2)}
+.cad-intro{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,6vw,5.5rem);align-items:center;margin-bottom:clamp(3rem,7vw,5.5rem)}
+.cad-foto{border-radius:999px 999px 18px 18px;overflow:hidden;aspect-ratio:3/4;box-shadow:0 40px 80px -40px rgba(59,43,63,.45)}
+.cad-foto img{width:100%;height:100%;object-fit:cover}
+.cad-intro h2{font-size:clamp(2.8rem,5.6vw,4.6rem);margin:.8rem 0 .6rem}
+.cad-intro .lema{font-family:var(--display);font-size:clamp(1.35rem,2.2vw,1.7rem);color:var(--salvia);line-height:1.3;margin-bottom:1.4rem}
+.cad-intro p+p{margin-top:1rem}
+.atributos{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.9rem 1.6rem;margin-top:1.8rem;padding-top:1.6rem;border-top:1px solid color-mix(in srgb,var(--ameixa) 20%,transparent)}
+.atributos li{font-size:.95rem;padding-left:1.4rem;position:relative}
+.atributos li::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;border:1.5px solid var(--ameixa);border-radius:50%}
+.modelos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.2rem,3vw,2.4rem)}
+.modelo{background:var(--linho);border-radius:20px;padding:clamp(1rem,2vw,1.4rem);display:flex;flex-direction:column}
+.galeria{display:grid;grid-template-columns:1fr 92px;gap:.6rem}
+.galeria .principal{aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:var(--areia)}
+.galeria .principal img{width:100%;height:100%;object-fit:cover;transition:opacity .35s ease}
+.galeria .miniaturas{display:grid;gap:.6rem;align-content:start}
+.galeria .miniaturas button{all:unset;cursor:pointer;aspect-ratio:3/4;border-radius:10px;overflow:hidden;opacity:.55;transition:opacity .2s;outline-offset:2px}
+.galeria .miniaturas button[aria-pressed="true"],.galeria .miniaturas button:hover{opacity:1}
+.galeria .miniaturas button:focus-visible{outline:2px solid var(--ameixa)}
+.galeria .miniaturas img{width:100%;height:100%;object-fit:cover}
+.modelo h3{font-size:clamp(2rem,3.2vw,2.7rem);margin:1.3rem 0 .4rem}
+.modelo .desc{font-size:.98rem;max-width:46ch}
+.variantes{display:flex;flex-wrap:wrap;gap:.4rem;margin:1.2rem 0 1rem}
+.variantes button{all:unset;cursor:pointer;padding:.55rem 1rem;border-radius:999px;border:1px solid color-mix(in srgb,var(--ameixa) 35%,transparent);font-size:.85rem;color:var(--tinta);transition:all .2s}
+.variantes button[aria-pressed="true"]{background:var(--ameixa);border-color:var(--ameixa);color:var(--linho)}
+.variantes button:focus-visible{outline:2px solid var(--ameixa);outline-offset:2px}
+.ficha{display:grid;grid-template-columns:auto 1fr;gap:.45rem 1.2rem;font-size:.93rem;padding:1rem 0;border-top:1px solid color-mix(in srgb,var(--ameixa) 15%,transparent);border-bottom:1px solid color-mix(in srgb,var(--ameixa) 15%,transparent)}
+.ficha dt{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--salvia);padding-top:.2em}
+.ficha dd{font-variant-numeric:tabular-nums}
+.modelo .btn{margin-top:1.2rem;align-self:flex-start}
+.antes{margin-top:clamp(2.5rem,6vw,4rem);display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(1.5rem,5vw,4rem)}
+.antes h3{font-size:clamp(2rem,3.4vw,2.8rem)}
+.antes .nota{font-size:.88rem;color:var(--salvia);margin-top:1rem;max-width:40ch}
+.antes details{border-bottom:1px solid color-mix(in srgb,var(--ameixa) 18%,transparent)}
+.antes summary{cursor:pointer;list-style:none;padding:1.05rem 0;font-weight:500;display:flex;justify-content:space-between;gap:1rem}
+.antes summary::-webkit-details-marker{display:none}
+.antes summary::after{content:"+";font-family:var(--display);font-size:1.5rem;line-height:1;color:var(--ameixa);transition:transform .25s}
+.antes details[open] summary::after{transform:rotate(45deg)}
+.antes details p{padding:0 0 1.1rem;font-size:.96rem;max-width:62ch}
+@media (max-width:900px){.cad-intro,.antes{grid-template-columns:1fr}.modelos{grid-template-columns:1fr}.cad-foto{max-width:420px}}
+@media (max-width:480px){.atributos{grid-template-columns:1fr}.galeria{grid-template-columns:1fr 72px}}
+
 /* VITRINE DE BOLSAS */
 .vitrine{background:var(--linho-2)}
 .trilho{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(210px,1fr);gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1rem;scrollbar-width:thin;scrollbar-color:var(--lavanda) transparent}
@@ -235,6 +279,7 @@ footer .base{grid-column:1/-1;border-top:1px solid rgba(249,245,242,.12);padding
     <a class="logo" href="#inicio" aria-label="Nós de Lavanda Ateliê, início"><img src="img/logo.png" alt="Nós de Lavanda Ateliê"></a>
     <ul>
       <li><a href="#colecoes">Peças</a></li>
+      <li><a href="#cadeiras">Cadeiras</a></li>
       <li><a href="#atelie">O ateliê</a></li>
       <li><a href="#como-funciona">Como funciona</a></li>
       <li><a href="#cuidados">Cuidados</a></li>
@@ -253,7 +298,7 @@ footer .base{grid-column:1/-1;border-top:1px solid rgba(249,245,242,.12);padding
         <a class="btn btn-cheio" href="#encomenda">Criar minha peça</a>
         <a class="btn btn-linha" href="#colecoes">Ver as peças</a>
       </div>
-      <div class="assinatura sobe d4"><img src="img/ramo.png" alt=""><span>Tanyeska Pereira, artesã<br>@nosdelavanda.macrame</span></div>
+      <div class="assinatura sobe d4"><img src="img/ramo.png" alt=""><span>Tanyeska Pereira, artista têxtil<br>@nosdelavanda.macrame</span></div>
     </div>
     <div class="composicao sobe d2">
       <div class="arco"><img src="img/luminaria-acesa.jpg" alt="Luminária de macramê verde-sálvia acesa, pendurada em um galho de madeira"></div>
@@ -308,6 +353,45 @@ footer .base{grid-column:1/-1;border-top:1px solid rgba(249,245,242,.12);padding
   </div>
 </section>
 
+<section class="secao cadeiras" id="cadeiras">
+  <div class="wrap">
+    <div class="cad-intro">
+      <div class="cad-foto"><img src="img/cadeira-ambiente.jpg" alt="Cadeira de macramê suspensa cor cru em uma varanda, ao lado de luminárias de macramê" loading="lazy"></div>
+      <div>
+        <p class="eyebrow">Coleção assinada · Catálogo</p>
+        <h2>Cadeiras de Macramê</h2>
+        <p class="lema">Design que impressiona.<br>Conforto que convida a ficar.</p>
+        <p>A casa merece espaços que convidem a desacelerar: um canto para ler um livro, descansar ou deixar o tempo passar sem pressa. É desse olhar que nasce a coleção de cadeiras do Nós de Lavanda, que une arte têxtil e sofisticação em peças de design autoral.</p>
+        <p>Cada cadeira é resultado de um processo inteiramente manual, com materiais de alta qualidade e acabamento de alto padrão. Peças imponentes que assumem o protagonismo de salas, quartos, varandas e espaços comerciais, sem perder o acolhimento.</p>
+        <ul class="atributos">
+          <li>Tramas e tasséis feitos à mão</li>
+          <li>Aros reforçados</li>
+          <li>Alças com cabos e sapatilhas de aço</li>
+          <li>Algodão ou corda náutica com proteção UV</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="modelos" id="modelos"></div>
+
+    <div class="antes">
+      <div>
+        <p class="eyebrow">Antes de encomendar</p>
+        <h3>O que saber sobre a sua cadeira</h3>
+        <p class="nota">A produção e a venda das cadeiras são realizadas de forma independente pela artista têxtil Tanyeska Pereira, do ateliê Nós de Lavanda. Por serem peças artesanais, produzidas manualmente por diferentes profissionais, podem ocorrer variações naturais de acabamento, medidas, tonalidades e tramas em relação às fotos.</p>
+      </div>
+      <div>
+        <details><summary>Personalização</summary><p>As cadeiras podem ser produzidas em outras cores mediante consulta prévia e disponibilidade de matéria-prima. Alguns modelos também permitem ajustes nas dimensões e no comprimento das alças. As possibilidades são alinhadas antes da encomenda, respeitando a estrutura e as características de cada modelo.</p></details>
+        <details><summary>Medidas e espaço disponível</summary><p>Antes de encomendar, confira as dimensões da cadeira e as medidas do local onde ela será instalada, considerando a altura do ponto de fixação e o espaço livre ao redor. Alterações de tamanho, material ou acabamento podem modificar o valor e o prazo de produção.</p></details>
+        <details><summary>Instalação</summary><p>A instalação deve ser realizada por profissional qualificado, que deverá avaliar o local e definir o sistema de fixação adequado. A capacidade de carga e as orientações de uso de cada modelo devem ser confirmadas com a profissional responsável pela produção antes da compra.</p></details>
+        <details><summary>Itens não inclusos</summary><p>Almofadas, mantas, suportes de chão e demais acessórios usados nas fotos não acompanham as cadeiras, salvo quando especificado na descrição do produto. Acessórios de fixação e o serviço de instalação não estão incluídos.</p></details>
+        <details><summary>Produção artesanal e prazo</summary><p>Cada cadeira é feita à mão e exige tempo dedicado às tramas, à montagem e ao acabamento. O prazo de produção e entrega é alinhado diretamente na conversa, considerando o modelo, a quantidade e as personalizações.</p></details>
+        <details><summary>Exclusividade</summary><p>Por serem feitas à mão, as cadeiras podem apresentar pequenas variações nas medidas e nos detalhes das tramas. As tonalidades também podem variar conforme o lote do cordão e a tela em que as fotos são vistas. Essas particularidades fazem parte do processo artesanal, sem comprometer as características acordadas na encomenda.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="secao vitrine" aria-labelledby="t-bolsas">
   <div class="wrap">
     <div class="cabeca">
@@ -335,7 +419,7 @@ footer .base{grid-column:1/-1;border-top:1px solid rgba(249,245,242,.12);padding
     <div>
       <p class="eyebrow">Minha história</p>
       <h2>Entrelaçando arte, amor e propósito</h2>
-      <p>Sou Tanyeska Pereira, e o Nós de Lavanda é o ateliê onde transformo fio de algodão em peças que deixam a casa mais acolhedora.</p>
+      <p>Sou Tanyeska Pereira, artista têxtil, e o Nós de Lavanda é o ateliê onde transformo fio de algodão em peças que deixam a casa mais acolhedora.</p>
       <p>Trabalho só por encomenda: cada luminária, bolsa ou mesa posta nasce de uma conversa, ganha a cor e o tamanho certos e é tecida inteira à mão, sem pressa.</p>
       <blockquote class="citacao">“Essa não sou eu hoje. Essa é a mulher que estou me tornando.”<small>Tanyeska, no Instagram</small></blockquote>
     </div>
@@ -426,7 +510,7 @@ footer .base{grid-column:1/-1;border-top:1px solid rgba(249,245,242,.12);padding
     </div>
     <div>
       <h4>Peças</h4>
-      <a href="#colecoes">Luminárias</a><a href="#colecoes">Mesa posta</a><a href="#colecoes">Bolsas</a><a href="#colecoes">Decoração</a><a href="#colecoes">Casamento</a>
+      <a href="#cadeiras">Cadeiras de macramê</a><a href="#colecoes">Luminárias</a><a href="#colecoes">Mesa posta</a><a href="#colecoes">Bolsas</a><a href="#colecoes">Decoração</a><a href="#colecoes">Casamento</a>
     </div>
     <div class="base"><span>© 2026 Nós de Lavanda Ateliê · Tanyeska Pereira</span><span>Feito à mão, nó por nó.</span></div>
   </div>
@@ -537,10 +621,54 @@ footer .base{grid-column:1/-1;border-top:1px solid rgba(249,245,242,.12);padding
   if(!reduz)requestAnimationFrame(loop); else cv.addEventListener('pointermove',()=>{passoFisica();desenha()});
 })();
 
+
+/* ---------- Cadeiras: modelos, variantes e ficha técnica ---------- */
+(function(){
+  const ZAP='5535984535556';
+  const modelos=[
+    {nome:'Imperial',desc:'Um único aro e tramas feitas à mão, com acabamento rico em tasséis que valoriza o contorno da peça. Imponente num canto de leitura em casa ou no acolhimento de lojas e restaurantes.',
+     var:[
+      {rot:'Cordão de algodão',img:['imperial-algodao','imperial-algodao-detalhe'],ficha:[['Material','Cordão 100% algodão'],['Assento','75 cm de diâmetro'],['Altura total','2,20 m, personalizável'],['Cor','Off-white; outras cores sob consulta']]},
+      {rot:'Corda náutica',img:['imperial-nautica','imperial-nautica-detalhe'],ficha:[['Material','Corda náutica com proteção UV'],['Assento','75 cm de diâmetro'],['Altura total','2,20 m, personalizável'],['Cor','Azul-marinho; outras cores sob consulta']]}
+     ]},
+    {nome:'Imperatriz',desc:'Design autoral com dois aros, que cria uma forma ampla e mais espaço para se acomodar. Espaçosa e convidativa, para a sala, a varanda coberta ou uma pausa sem pressa.',
+     var:[
+      {rot:'Cordão de algodão',img:['imperatriz-algodao','imperatriz-sapatilha','imperatriz-algodao-detalhe'],ficha:[['Material','Cordão 100% algodão'],['Diâmetro total','80 cm'],['Assento','60 cm de diâmetro'],['Altura total','2,20 m, personalizável'],['Cor','Off-white; outras cores sob consulta']]},
+      {rot:'Cordão náutico',img:['imperatriz-nautica','imperatriz-nautica-detalhe'],ficha:[['Material','Cordão náutico com proteção UV'],['Diâmetro total','80 cm'],['Assento','60 cm de diâmetro'],['Altura total','2,20 m, personalizável'],['Cor','Areia; outras cores sob consulta']]},
+      {rot:'Náutico minimalista',img:['imperatriz-minimalista','imperatriz-minimalista-detalhe'],ficha:[['Material','Cordão náutico com proteção UV'],['Acabamento','Minimalista'],['Diâmetro total','80 cm'],['Assento','60 cm de diâmetro'],['Altura total','2,20 m, personalizável'],['Cor','Areia; outras cores sob consulta']]}
+     ]}
+  ];
+  const alvo=document.getElementById('modelos');
+  modelos.forEach((m,mi)=>{
+    const el=document.createElement('article');el.className='modelo';
+    el.innerHTML=`<div class="galeria"><div class="principal"><img alt=""></div><div class="miniaturas"></div></div>
+      <h3>Cadeira ${m.nome}</h3><p class="desc">${m.desc}</p>
+      <div class="variantes" role="group" aria-label="Material da cadeira ${m.nome}"></div>
+      <dl class="ficha"></dl>
+      <a class="btn btn-cheio" target="_blank" rel="noopener">Consultar valores e prazo</a>`;
+    alvo.appendChild(el);
+    const img=el.querySelector('.principal img'),mini=el.querySelector('.miniaturas'),vs=el.querySelector('.variantes'),fi=el.querySelector('.ficha'),cta=el.querySelector('.btn');
+    function foto(src,alt){if(!img.getAttribute('src')){img.src='img/'+src+'.jpg';img.alt=alt;return}img.style.opacity=0;const n=new Image();n.onload=()=>{img.src=n.src;img.alt=alt;img.style.opacity=1};n.src='img/'+src+'.jpg'}
+    function variante(i){
+      const v=m.var[i];
+      vs.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+      const alt=`Cadeira ${m.nome} em ${v.rot.toLowerCase()}`;
+      foto(v.img[0],alt);
+      mini.innerHTML=v.img.map((s,k)=>`<button type="button" aria-pressed="${k===0}" aria-label="Foto ${k+1} de ${v.img.length}"><img src="img/${s}.jpg" alt="" loading="lazy"></button>`).join('');
+      mini.querySelectorAll('button').forEach((b,k)=>b.addEventListener('click',()=>{mini.querySelectorAll('button').forEach((x,y)=>x.setAttribute('aria-pressed',String(y===k)));foto(v.img[k],alt+', detalhe')}));
+      fi.innerHTML=v.ficha.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
+      const msg=`Olá, Tanyeska! Vi no site a Cadeira ${m.nome} (${v.rot.toLowerCase()}) e gostaria de saber valores, cores disponíveis e prazo.`;
+      cta.href=`https://wa.me/${ZAP}?text=${encodeURIComponent(msg)}`;
+    }
+    m.var.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.textContent=v.rot;b.addEventListener('click',()=>variante(i));vs.appendChild(b)});
+    variante(0);
+  });
+})();
+
 /* ---------- Desenhe sua encomenda ---------- */
 (function(){
   const ZAP='5535984535556';
-  const pecas=['Luminária','Mesa posta','Bolsa','Decoração','Casamento / evento','Outra ideia'];
+  const pecas=['Luminária','Cadeira de macramê','Mesa posta','Bolsa','Decoração','Casamento / evento','Outra ideia'];
   const cores=[['Cru','#EFE4D4'],['Areia','#D9BFA0'],['Rosé','#E8C3BC'],['Terracota','#B4583D'],['Sálvia','#8D9A80'],['Lavanda','#CEB1E0'],['Preto','#24201F'],['Ainda não sei','conic-gradient(#EFE4D4,#E8C3BC,#B4583D,#8D9A80,#CEB1E0,#EFE4D4)']];
   const est={peca:'Luminária',cor:'Cru'};
   const gp=document.getElementById('g-peca'),gc=document.getElementById('g-cor');
