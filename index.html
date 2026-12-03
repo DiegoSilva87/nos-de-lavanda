@@ -405,7 +405,7 @@ footer .base{grid-column:1/-1;border-top:1px solid rgba(249,245,242,.12);padding
       <li><a href="#como-funciona">Como funciona</a></li>
       <li><a href="#cuidados">Cuidados</a></li>
     </ul>
-    <a class="btn btn-cheio" href="#encomenda">Encomendar</a>
+    <a class="btn btn-cheio" href="https://wa.me/5535984535556?text=Ol%C3%A1%2C%20Tanyeska%21%20Vi%20o%20site%20do%20N%C3%B3s%20de%20Lavanda%20e%20gostaria%20de%20fazer%20uma%20encomenda." target="_blank" rel="noopener">Encomendar</a>
   </div>
 </nav>
 
@@ -418,7 +418,7 @@ footer .base{grid-column:1/-1;border-top:1px solid rgba(249,245,242,.12);padding
       <h1 class="sobe d1">Feito à mão, <em>nó por nó.</em></h1>
       <p class="lead sobe d2">Transformo sua casa em um ambiente acolhedor através de peças artesanais em macramê, pensadas para você e tecidas uma a uma.</p>
       <div class="acoes sobe d3">
-        <a class="btn btn-cheio" href="#encomenda">Criar minha peça</a>
+        <a class="btn btn-cheio" href="https://wa.me/5535984535556?text=Ol%C3%A1%2C%20Tanyeska%21%20Vi%20o%20site%20do%20N%C3%B3s%20de%20Lavanda%20e%20gostaria%20de%20fazer%20uma%20encomenda." target="_blank" rel="noopener">Criar minha peça</a>
         <a class="btn btn-linha" href="#colecoes">Ver as peças</a>
       </div>
       <div class="assinatura sobe d4"><img src="img/ramo.png" alt=""><span>Tanyeska Pereira, artista têxtil<br>@nosdelavanda.macrame</span></div>
@@ -486,7 +486,7 @@ footer .base{grid-column:1/-1;border-top:1px solid rgba(249,245,242,.12);padding
   </div>
 </section>
 
-<section class="secao vitrine" aria-labelledby="t-bolsas">
+<section class="secao vitrine" aria-labelledby="t-bolsas" hidden>
   <div class="wrap">
     <div class="cabeca">
       <div><p class="eyebrow">Coleção</p><h2 id="t-bolsas">Bolsas</h2></div>
@@ -557,7 +557,7 @@ footer .base{grid-column:1/-1;border-top:1px solid rgba(249,245,242,.12);padding
   </div>
 </section>
 
-<section class="secao encomenda" id="encomenda">
+<section class="secao encomenda" id="encomenda" hidden>
   <div class="wrap">
     <div class="cabeca">
       <div><p class="eyebrow">Comece aqui</p><h2>Desenhe sua encomenda</h2></div>
@@ -968,9 +968,9 @@ footer .base{grid-column:1/-1;border-top:1px solid rgba(249,245,242,.12);padding
   gc.addEventListener('change',e=>{est.cor=e.target.value;tudo()});
   ['detalhes','nome','cidade'].forEach(id=>$(id).addEventListener('input',msg));
   document.querySelectorAll('[data-peca]').forEach(b=>b.addEventListener('click',()=>{
-    const r=[...gp.querySelectorAll('input')].find(i=>i.value===b.dataset.peca);
-    if(r){r.checked=true;est.peca=r.value;tudo()}
-    document.getElementById('encomenda').scrollIntoView({behavior:'smooth'});
+    // seção de encomenda oculta: o botão abre o WhatsApp com a linha escolhida
+    const m=`Olá, Tanyeska! Vi no site a linha ${b.dataset.peca} e gostaria de fazer uma encomenda.`;
+    window.open(`https://wa.me/${ZAP}?text=${encodeURIComponent(m)}`,'_blank','noopener');
   }));
   tudo();
 })();
