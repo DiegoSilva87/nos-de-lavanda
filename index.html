@@ -264,6 +264,49 @@ body.travado{overflow:hidden}
 .citacao small{display:block;font-family:var(--texto);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--salvia);margin-top:.7rem}
 @media (max-width:860px){.atelie .wrap{grid-template-columns:1fr}}
 
+
+/* BASTIDORES: espetáculo em quatro atos */
+.bastidores{position:relative;overflow:hidden;background:#1F1511;color:#F1E8DC;isolation:isolate;padding-block:clamp(4rem,9vw,7rem)}
+.bastidores canvas.ambiente{position:absolute;inset:-10%;width:120%;height:120%;z-index:-2;filter:blur(70px) saturate(1.25);opacity:.55;transition:opacity 1s}
+.bastidores::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 30% 50%,rgba(31,21,17,.15),rgba(31,21,17,.85) 70%),linear-gradient(180deg,#1F1511 0%,transparent 18%,transparent 82%,#1F1511 100%)}
+.bastidores .wrap{display:grid;grid-template-columns:auto 1fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.palco{position:relative;width:min(400px,80vw);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 60px 120px -40px rgba(0,0,0,.8),0 0 0 1px rgba(235,210,168,.25)}
+.palco::after{content:"";position:absolute;inset:10px;border:1px solid rgba(235,210,168,.22);border-radius:16px;pointer-events:none}
+.palco video{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .5s}
+.palco .barras{position:absolute;top:14px;left:18px;right:18px;display:flex;gap:5px;z-index:2}
+.palco .barras span{flex:1;height:2px;background:rgba(255,255,255,.3);border-radius:2px;overflow:hidden}
+.palco .barras i{display:block;height:100%;width:0;background:#F4ECE1}
+.palco .toque{position:absolute;top:0;bottom:0;width:35%;z-index:1;all:unset;position:absolute;cursor:pointer}
+.palco .toque.ant{left:0;width:35%;top:0;bottom:0}.palco .toque.prox{right:0;width:35%;top:0;bottom:0}
+.palco .toque:focus-visible{outline:2px solid #EBD2A8;outline-offset:-6px}
+.palco .pausa{all:unset;cursor:pointer;position:absolute;right:16px;bottom:16px;z-index:2;width:42px;height:42px;border-radius:50%;background:rgba(31,21,17,.55);backdrop-filter:blur(6px);display:grid;place-items:center;color:#F4ECE1}
+.palco .pausa svg{width:16px;height:16px}
+.palco .pausa:focus-visible{outline:2px solid #EBD2A8;outline-offset:2px}
+.palco .legenda-num{position:absolute;left:20px;bottom:18px;z-index:2;font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:#F4ECE1;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.bastidores .eyebrow{color:#EBD2A8}
+.bastidores h2{color:#F4ECE1;font-size:clamp(2.8rem,5.6vw,4.8rem);margin:.8rem 0 1rem}
+.bastidores .intro{max-width:46ch;color:#E6DACB}
+.atos{list-style:none;margin-top:2.2rem;border-top:1px solid rgba(235,210,168,.2)}
+.atos li{border-bottom:1px solid rgba(235,210,168,.2)}
+.atos button{all:unset;cursor:pointer;display:grid;grid-template-columns:4.2rem 1fr auto;align-items:baseline;gap:1rem;width:100%;padding:1.05rem 0;position:relative;box-sizing:border-box}
+.atos button:focus-visible{outline:2px solid #EBD2A8;outline-offset:2px}
+.atos .n{font-family:var(--display);font-size:1.3rem;color:rgba(244,236,225,.4);transition:color .3s}
+.atos .t{font-family:var(--display);font-size:clamp(1.5rem,2.6vw,2.1rem);color:rgba(244,236,225,.45);transition:color .3s;line-height:1.1}
+.atos .d{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(244,236,225,.35)}
+.atos button[aria-current="true"] .n{color:#EBD2A8}
+.atos button[aria-current="true"] .t{color:#F4ECE1}
+.atos button:hover .t{color:#F4ECE1}
+.atos .prog{position:absolute;left:0;bottom:-1px;height:1px;width:0;background:#EBD2A8}
+.ato-texto{margin-top:1.6rem;min-height:5.5em;color:#E6DACB;max-width:48ch}
+.ato-texto em{font-style:normal;font-family:var(--display);font-size:1.35rem;color:#F4ECE1;display:block;margin-bottom:.3rem;line-height:1.3}
+.bastidores .btn-ouro-cheio{margin-top:1.2rem}
+@media (max-width:900px){
+  .bastidores .wrap{grid-template-columns:1fr}
+  .palco{margin-inline:auto;width:min(380px,100%)}
+  .bastidores .cab{order:-1}
+  .atos .d{display:none}
+}
+
 /* PROCESSO */
 .passos{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:passo;border-top:1px solid color-mix(in srgb,var(--ameixa) 25%,transparent)}
 .passo{padding:1.8rem 1.6rem 0 0;position:relative}
@@ -358,6 +401,7 @@ footer .base{grid-column:1/-1;border-top:1px solid rgba(249,245,242,.12);padding
       <li><a href="#colecoes">Peças</a></li>
       <li><a href="#cadeiras" data-abre-catalogo>Cadeiras</a></li>
       <li><a href="#atelie">O ateliê</a></li>
+      <li><a href="#bastidores">Bastidores</a></li>
       <li><a href="#como-funciona">Como funciona</a></li>
       <li><a href="#cuidados">Cuidados</a></li>
     </ul>
@@ -472,6 +516,28 @@ footer .base{grid-column:1/-1;border-top:1px solid rgba(249,245,242,.12);padding
       <p>Sou Tanyeska Pereira, artista têxtil, e o Nós de Lavanda é o ateliê onde transformo fio de algodão em peças que deixam a casa mais acolhedora.</p>
       <p>Trabalho só por encomenda: cada luminária, bolsa ou mesa posta nasce de uma conversa, ganha a cor e o tamanho certos e é tecida inteira à mão, sem pressa.</p>
       <blockquote class="citacao">“Essa não sou eu hoje. Essa é a mulher que estou me tornando.”<small>Tanyeska, no Instagram</small></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="bastidores" id="bastidores" aria-labelledby="t-bastidores">
+  <canvas class="ambiente" id="ambiente" width="36" height="64" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="palco" id="palco">
+      <div class="barras" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
+      <video id="palco-video" muted playsinline preload="none" poster="img/bastidores-hemera.jpg" aria-label="Vídeo dos bastidores do ateliê"></video>
+      <button type="button" class="toque ant" aria-label="Ato anterior"></button>
+      <button type="button" class="toque prox" aria-label="Próximo ato"></button>
+      <span class="legenda-num" id="palco-num">Ato I</span>
+      <button type="button" class="pausa" id="palco-pausa" aria-label="Pausar"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg></button>
+    </div>
+    <div class="cab">
+      <p class="eyebrow">Bastidores do ateliê</p>
+      <h2 id="t-bastidores">Do fio à peça, em quatro atos</h2>
+      <p class="intro">O que acontece entre a encomenda e a entrega, sem cortes de vitrine: mãos, fios, pente, tesoura e muita paciência.</p>
+      <ol class="atos" id="atos"></ol>
+      <p class="ato-texto" id="ato-texto" aria-live="polite"></p>
+      <a class="btn-ouro-cheio" id="ato-cta" href="https://wa.me/5535984535556" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg> <span id="ato-cta-txt">Quero uma peça assim</span></a>
     </div>
   </div>
 </section>
@@ -639,6 +705,56 @@ footer .base{grid-column:1/-1;border-top:1px solid rgba(249,245,242,.12);padding
 </a>
 
 <script>
+/* ---------- Bastidores: quatro atos com luz ambiente ---------- */
+(function(){
+  const ZAP='5535984535556';
+  const atos=[
+    {id:'hemera',n:'I',t:'Luminária Hemera',d:'Luminária',frase:'Entre fios, nós e detalhes, uma peça ganha forma.',txt:'Do primeiro nó ao momento em que a luz atravessa a trama.',peca:'a Luminária Hemera'},
+    {id:'moana',n:'II',t:'Bag Moana',d:'Bolsa',frase:'Macramê moderno na cor terracota.',txt:'Cem por cento feita à mão, delicada e atemporal.',peca:'a Bag Moana'},
+    {id:'mesa-posta',n:'III',t:'Kit mesa posta',d:'Mesa posta',frase:'Mais uma encomenda sendo finalizada.',txt:'Franjas penteadas e aparadas uma a uma, num kit personalizável.',peca:'um kit de mesa posta'},
+    {id:'detalhes',n:'IV',t:'Os detalhes',d:'Acabamento',frase:'O cuidado aparece em cada nó.',txt:'O acabamento que ninguém vê de longe, e que faz a peça durar.',peca:'uma luminária'}
+  ];
+  const $=id=>document.getElementById(id);
+  const v=$('palco-video'),lista=$('atos'),barras=[...document.querySelectorAll('.palco .barras i')],cv=$('ambiente'),cx=cv.getContext('2d');
+  const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let atual=0,visivel=false,pausado=reduz;
+  lista.innerHTML=atos.map((a,i)=>`<li><button type="button" data-i="${i}"><span class="n">${a.n}</span><span class="t">${a.t}</span><span class="d">${a.d}</span><span class="prog"></span></button></li>`).join('');
+  const bts=[...lista.querySelectorAll('button')],progs=bts.map(b=>b.querySelector('.prog'));
+  function iconePausa(){$('palco-pausa').innerHTML=pausado?'<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>':'<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>';$('palco-pausa').setAttribute('aria-label',pausado?'Reproduzir':'Pausar')}
+  function vai(i){
+    atual=(i+atos.length)%atos.length;const a=atos[atual];
+    bts.forEach((b,j)=>b.setAttribute('aria-current',String(j===atual)));
+    barras.forEach((b,j)=>b.style.width=j<atual?'100%':'0%');progs.forEach(p=>p.style.width='0%');
+    v.poster='img/bastidores-'+a.id+'.jpg';v.src='video/bastidores-'+a.id+'.mp4';
+    $('palco-num').textContent='Ato '+a.n+' · '+a.t;
+    $('ato-texto').innerHTML=`<em>“${a.frase}”</em>${a.txt}`;
+    $('ato-cta-txt').textContent='Quero '+a.peca;
+    $('ato-cta').href=`https://wa.me/${ZAP}?text=${encodeURIComponent(`Olá, Tanyeska! Vi os bastidores no site e quero encomendar ${a.peca}.`)}`;
+    if(visivel&&!pausado){const p=v.play();if(p)p.catch(()=>{})}
+  }
+  v.addEventListener('timeupdate',()=>{if(!v.duration)return;const f=(v.currentTime/v.duration*100)+'%';barras[atual].style.width=f;progs[atual].style.width=f});
+  v.addEventListener('ended',()=>vai(atual+1));
+  bts.forEach(b=>b.addEventListener('click',()=>{pausado=false;iconePausa();vai(+b.dataset.i)}));
+  document.querySelector('.palco .ant').addEventListener('click',()=>vai(atual-1));
+  document.querySelector('.palco .prox').addEventListener('click',()=>vai(atual+1));
+  $('palco-pausa').addEventListener('click',()=>{pausado=!pausado;iconePausa();if(pausado)v.pause();else{const p=v.play();if(p)p.catch(()=>{})}});
+  new IntersectionObserver(es=>{visivel=es[0].isIntersecting;if(visivel){if(!v.getAttribute('src'))vai(atual);else if(!pausado){const p=v.play();if(p)p.catch(()=>{})}}else v.pause()},{threshold:.35}).observe($('palco'));
+  // a luz do vídeo tinge a sala
+  const poster=new Image();
+  function pinta(){
+    try{ if(v.readyState>=2) cx.drawImage(v,0,0,36,64); }catch(e){}
+    if(visivel&&!v.paused) requestAnimationFrame(pinta);
+  }
+  v.addEventListener('play',()=>requestAnimationFrame(pinta));
+  v.addEventListener('loadeddata',()=>{try{cx.drawImage(v,0,0,36,64)}catch(e){}});
+  poster.onload=()=>{try{cx.drawImage(poster,0,0,36,64)}catch(e){}};poster.src='img/bastidores-hemera.jpg';
+  // estado inicial visível antes de qualquer rolagem
+  bts[0].setAttribute('aria-current','true');
+  $('ato-texto').innerHTML=`<em>“${atos[0].frase}”</em>${atos[0].txt}`;
+  $('ato-cta-txt').textContent='Quero '+atos[0].peca;
+  iconePausa();
+})();
+
 /* ---------- Abertura: vídeo ou fotos (prévia) ---------- */
 (function(){
   const bts=document.querySelectorAll('.previa button[data-hero]'),v=document.getElementById('hero-video');
