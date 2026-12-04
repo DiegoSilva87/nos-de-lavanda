@@ -78,7 +78,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;color:var(--ameixa);text-wra
 .nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--linho) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid color-mix(in srgb,var(--ameixa) 10%,transparent)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding-block:.8rem}
 .nav .logo img{height:46px;width:auto}
-.nav ul{display:flex;gap:2rem;list-style:none}
+.nav ul{display:flex;gap:1.6rem;list-style:none}
 .nav ul a{text-decoration:none;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--tinta);font-weight:400}
 .nav ul a:hover{color:var(--ameixa)}
 .nav .btn{padding:.7rem 1.2rem}
@@ -307,6 +307,42 @@ body.travado{overflow:hidden}
   .atos .d{display:none}
 }
 
+
+/* FEEDBACKS */
+.feedbacks{background:var(--linho-2);position:relative;overflow:hidden}
+.feedbacks .aspas{position:absolute;right:-2%;top:-6%;font-family:var(--display);font-size:clamp(18rem,38vw,34rem);line-height:1;color:color-mix(in srgb,var(--areia) 55%,transparent);pointer-events:none;user-select:none}
+.fb-palco{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(2rem,6vw,6rem);align-items:center;position:relative}
+.fb-quote{min-height:20rem;display:flex;flex-direction:column;justify-content:center}
+.fb-estrelas{display:flex;gap:.35rem;color:var(--ameixa);margin-bottom:1.4rem}
+.fb-estrelas svg{width:16px;height:16px}
+.fb-quote blockquote{font-family:var(--display);font-size:clamp(1.9rem,3.6vw,3.1rem);line-height:1.18;color:var(--ameixa);text-wrap:balance;transition:opacity .5s ease,transform .5s ease}
+.fb-quote .quem{display:flex;align-items:center;gap:1rem;margin-top:2rem;transition:opacity .5s ease}
+.fb-quote .quem b{font-weight:500;color:var(--tinta);display:block;letter-spacing:.03em}
+.fb-quote .quem span{font-size:.85rem;color:var(--salvia)}
+.fb-quote .quem .selo-pro{display:inline-block;margin-top:.35rem;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--linho);background:var(--ameixa);padding:.35rem .7rem;border-radius:999px}
+.fb-quote .linha{width:44px;height:1px;background:var(--ameixa);flex:none}
+.saindo blockquote,.saindo .quem{opacity:0;transform:translateY(8px)}
+.fb-polaroides{position:relative;height:clamp(380px,40vw,500px)}
+.polaroide{position:absolute;inset:0;margin:auto;width:min(300px,78%);height:max-content;background:#FFFDFB;padding:12px 12px 46px;box-shadow:0 30px 60px -24px rgba(59,43,63,.4),0 2px 6px rgba(59,43,63,.08);transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .6s ease;border-radius:3px}
+.polaroide img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.polaroide figcaption{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-family:var(--display);font-size:1.15rem;color:var(--tinta)}
+.polaroide .no{position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:34px;height:28px}
+.fb-nav{display:flex;align-items:center;gap:clamp(.6rem,2vw,1.4rem);margin-top:clamp(2.5rem,5vw,3.5rem);padding-top:1.4rem;border-top:1px solid color-mix(in srgb,var(--ameixa) 18%,transparent);flex-wrap:wrap}
+.fb-nav .pessoas{display:flex;gap:clamp(.8rem,2.4vw,2rem);flex:1;flex-wrap:wrap}
+.fb-nav .pessoas button{all:unset;cursor:pointer;position:relative;padding-bottom:.6rem;color:color-mix(in srgb,var(--tinta) 50%,transparent);transition:color .3s}
+.fb-nav .pessoas button b{display:block;font-weight:500;font-size:.95rem}
+.fb-nav .pessoas button small{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase}
+.fb-nav .pessoas button[aria-current="true"]{color:var(--tinta)}
+.fb-nav .pessoas button i{position:absolute;left:0;bottom:0;height:1.5px;width:0;background:var(--ameixa)}
+.fb-nav .pessoas button:focus-visible,.fb-nav .setas button:focus-visible{outline:2px solid var(--ameixa);outline-offset:4px}
+.fb-nav .setas{display:flex;gap:.5rem}
+.fb-nav .setas button{all:unset;cursor:pointer;width:46px;height:46px;border-radius:50%;border:1px solid color-mix(in srgb,var(--ameixa) 40%,transparent);display:grid;place-items:center;color:var(--ameixa);transition:all .25s}
+.fb-nav .setas button:hover{background:var(--ameixa);color:var(--linho)}
+.fb-nav .setas svg{width:18px;height:18px}
+.fb-rodape{margin-top:1.6rem;font-size:.85rem;color:var(--salvia)}
+.fb-rodape a{color:var(--ameixa)}
+@media (max-width:860px){.fb-palco{grid-template-columns:1fr}.fb-polaroides{order:-1;height:400px}.fb-quote{min-height:0}}
+
 /* PROCESSO */
 .passos{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:passo;border-top:1px solid color-mix(in srgb,var(--ameixa) 25%,transparent)}
 .passo{padding:1.8rem 1.6rem 0 0;position:relative}
@@ -402,6 +438,7 @@ footer .base{grid-column:1/-1;border-top:1px solid rgba(249,245,242,.12);padding
       <li><a href="#cadeiras" data-abre-catalogo>Cadeiras</a></li>
       <li><a href="#atelie">O ateliê</a></li>
       <li><a href="#bastidores">Bastidores</a></li>
+      <li><a href="#feedbacks">Feedbacks</a></li>
       <li><a href="#como-funciona">Como funciona</a></li>
       <li><a href="#cuidados">Cuidados</a></li>
     </ul>
@@ -539,6 +576,32 @@ footer .base{grid-column:1/-1;border-top:1px solid rgba(249,245,242,.12);padding
       <p class="ato-texto" id="ato-texto" aria-live="polite"></p>
       <a class="btn-ouro-cheio" id="ato-cta" href="https://wa.me/5535984535556" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg> <span id="ato-cta-txt">Quero uma peça assim</span></a>
     </div>
+  </div>
+</section>
+
+<section class="secao feedbacks" id="feedbacks" aria-labelledby="t-feedbacks">
+  <span class="aspas" aria-hidden="true">“</span>
+  <div class="wrap">
+    <div class="cabeca">
+      <div><p class="eyebrow">Feedbacks</p><h2 id="t-feedbacks">O que chega de volta</h2></div>
+      <p>Depois da entrega, a conversa continua. Estas são mensagens reais de clientes, com as fotos das peças já em casa.</p>
+    </div>
+    <div class="fb-palco">
+      <div class="fb-quote" id="fb-quote">
+        <div class="fb-estrelas" aria-label="5 estrelas"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.5l-4.2 2.3 1-4.6L1.3 6l4.7-.5z"/></svg><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.5l-4.2 2.3 1-4.6L1.3 6l4.7-.5z"/></svg><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.5l-4.2 2.3 1-4.6L1.3 6l4.7-.5z"/></svg><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.5l-4.2 2.3 1-4.6L1.3 6l4.7-.5z"/></svg><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.2l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.5l-4.2 2.3 1-4.6L1.3 6l4.7-.5z"/></svg></div>
+        <blockquote id="fb-texto">Ela ficou super simétrica, nós bem apertados, e o acabamento ficou perfeito. Tenho alunas que já faziam macramê e não ficou tão linda assim.</blockquote>
+        <div class="quem"><span class="linha" aria-hidden="true"></span><div><b id="fb-nome">Raiane</b><span id="fb-info">@estilocalmo · Luminária</span><br><span class="selo-pro" id="fb-selo">Professora de macramê</span></div></div>
+      </div>
+      <div class="fb-polaroides" id="fb-polaroides" aria-live="polite"></div>
+    </div>
+    <div class="fb-nav">
+      <div class="pessoas" id="fb-pessoas" role="group" aria-label="Escolher feedback"></div>
+      <div class="setas">
+        <button type="button" id="fb-ant" aria-label="Feedback anterior"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 4 6 10l6 6"/></svg></button>
+        <button type="button" id="fb-prox" aria-label="Próximo feedback"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m8 4 6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <p class="fb-rodape">Mais feedbacks no destaque <a href="https://www.instagram.com/nosdelavanda.macrame/" target="_blank" rel="noopener">Feedbacks do Instagram</a>.</p>
   </div>
 </section>
 
@@ -753,6 +816,52 @@ footer .base{grid-column:1/-1;border-top:1px solid rgba(249,245,242,.12);padding
   $('ato-texto').innerHTML=`<em>“${atos[0].frase}”</em>${atos[0].txt}`;
   $('ato-cta-txt').textContent='Quero '+atos[0].peca;
   iconePausa();
+})();
+
+/* ---------- Feedbacks: citação, polaroide e roteiro automático ---------- */
+(function(){
+  const F=[
+    {nome:'Raiane',info:'@estilocalmo · Luminária',selo:'Professora de macramê',foto:'fb-raiane',leg:'Na parede, pronta',txt:'Ela ficou super simétrica, nós bem apertados, e o acabamento ficou perfeito. Tenho alunas que já faziam macramê e não ficou tão linda assim.'},
+    {nome:'Aline',info:'@alineoplourenco · Luminária de parede',foto:'fb-aline',leg:'Recém-instalada',txt:'Tany, acabei de instalar aqui e ficou maravilhosa. Juro, eu amei demais, ficou muito perfeita. Obrigada por tanto carinho e amor em cada detalhe.'},
+    {nome:'Thaís',info:'@thatadomarkin · Arandela',foto:'fb-thais',leg:'Luz acesa em casa',txt:'Olha que linda que ficou, e o tanto que amamos! Muito obrigada pelo carinho, amamos muito.'},
+    {nome:'Daniel',info:'@rdandaniel__ · Mesa posta',foto:'fb-daniel',leg:'Café da manhã posto',txt:'Superou minhas expectativas! Dá pra perceber o cuidado e a dedicação em cada detalhe. Com certeza voltarei a comprar e recomendarei para outras pessoas.'}
+  ];
+  const $=id=>document.getElementById(id);
+  const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pol=$('fb-polaroides'),pes=$('fb-pessoas'),q=$('fb-quote');
+  const giros=[-4,3,-2,5];
+  pol.innerHTML=F.map((f,i)=>`<figure class="polaroide" data-i="${i}"><svg class="no" viewBox="0 0 34 28" aria-hidden="true"><path d="M17 2v8M9 4c4 2 6 5 8 8 2-3 4-6 8-8" stroke="#A9805C" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="17" cy="14" rx="7" ry="5" fill="#EADBC8" stroke="#A9805C" stroke-width="1.4"/><path d="M13 18l-2 8M17 19v8M21 18l2 8" stroke="#D9C3A6" stroke-width="2" stroke-linecap="round"/></svg><img src="img/${f.foto}.jpg" alt="Foto enviada por ${f.nome}: ${f.info.split(' · ')[1]}" loading="lazy"><figcaption>${f.leg}</figcaption></figure>`).join('');
+  pes.innerHTML=F.map((f,i)=>`<button type="button" data-i="${i}"><b>${f.nome}</b><small>${f.info.split(' · ')[1]}</small><i></i></button>`).join('');
+  const cards=[...pol.children],bts=[...pes.children];
+  let atual=0,t0=performance.now(),parado=false;const DUR=8000;
+  function empilha(){
+    cards.forEach((c,i)=>{const k=(i-atual+F.length)%F.length;
+      c.style.zIndex=F.length-k;
+      c.style.opacity=k>2?0:1;
+      c.style.transform=k===0?`rotate(${giros[i]*.5}deg)`:`translate(${k*26}px,${k*-14}px) rotate(${giros[i]+k*2}deg) scale(${1-k*.05})`;
+      c.setAttribute('aria-hidden',String(k!==0));
+    });
+  }
+  function vai(i){
+    atual=(i+F.length)%F.length;const f=F[atual];
+    q.classList.add('saindo');
+    setTimeout(()=>{$('fb-texto').textContent=f.txt;$('fb-nome').textContent=f.nome;$('fb-info').textContent=f.info;
+      const sl=$('fb-selo');sl.textContent=f.selo||'';sl.hidden=!f.selo;q.classList.remove('saindo')},reduz?0:350);
+    bts.forEach((b,j)=>{b.setAttribute('aria-current',String(j===atual));b.querySelector('i').style.width='0'});
+    empilha();t0=performance.now();
+  }
+  bts.forEach(b=>b.addEventListener('click',()=>vai(+b.dataset.i)));
+  $('fb-ant').addEventListener('click',()=>vai(atual-1));
+  $('fb-prox').addEventListener('click',()=>vai(atual+1));
+  const sec=$('feedbacks');let vis=false;
+  new IntersectionObserver(e=>{vis=e[0].isIntersecting;t0=performance.now()},{threshold:.3}).observe(sec);
+  sec.addEventListener('pointerenter',()=>parado=true);sec.addEventListener('pointerleave',()=>{parado=false;t0=performance.now()});
+  sec.addEventListener('focusin',()=>parado=true);
+  function tick(now){
+    if(vis&&!parado&&!reduz){const p=(now-t0)/DUR;bts[atual].querySelector('i').style.width=Math.min(p,1)*100+'%';if(p>=1)vai(atual+1)}
+    requestAnimationFrame(tick);
+  }
+  bts[0].setAttribute('aria-current','true');empilha();requestAnimationFrame(tick);
 })();
 
 /* ---------- Abertura: vídeo ou fotos (prévia) ---------- */
