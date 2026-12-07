@@ -167,6 +167,14 @@ section{scroll-margin-top:80px}
 .p-cad:focus-visible{outline:2px solid #C9A97A;outline-offset:4px}
 @media (max-width:760px){.p-cad{grid-template-columns:1fr}.p-cad .fotos{min-height:340px;order:-1}.p-cad .fotos::before{background:linear-gradient(0deg,#2B1C15 0%,rgba(43,28,21,0) 40%)}.p-cad .txt::before{border-right:1px solid rgba(201,169,122,.35);border-radius:10px}}
 
+.p-cad-inv{grid-template-columns:.95fr 1.05fr}
+.p-cad-inv .fotos{order:-1}
+.p-cad-inv .fotos img{object-position:center 52%}
+.p-cad-inv .fotos::before{background:linear-gradient(270deg,#2B1C15 0%,rgba(43,28,21,0) 35%)}
+.p-cad-inv .txt::before{border-right:1px solid rgba(201,169,122,.35);border-left:0;border-radius:0 10px 10px 0}
+.p-mesa,.p-casa{grid-column:span 7}.p-bolsa,.p-deco{grid-column:span 5}
+@media (max-width:760px){.p-cad-inv{grid-template-columns:1fr}.p-cad-inv .fotos::before{background:linear-gradient(0deg,#2B1C15 0%,rgba(43,28,21,0) 40%)}.p-cad-inv .txt::before{border:1px solid rgba(201,169,122,.35);border-radius:10px}.p-mesa,.p-casa,.p-bolsa,.p-deco{grid-column:span 12}}
+
 /* CATÁLOGO (tela cheia) */
 .catalogo{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;background:#2B1C15;color:#F1E8DC;overflow-y:auto;overscroll-behavior:contain;z-index:100}
 .catalogo::backdrop{background:#2B1C15}
@@ -515,10 +523,16 @@ footer .base{grid-column:1/-1;border-top:1px solid rgba(249,245,242,.12);padding
         </span>
         <span class="fotos"><img src="img/cadeira-ambiente.jpg" alt="Cadeira de macramê suspensa em uma varanda" loading="lazy"></span>
       </button>
-      <article class="peca p-lum">
-        <img src="img/luminaria-acesa.jpg" alt="Luminária de macramê acesa" loading="lazy">
-        <div class="info"><span class="tag-cat">Catálogo · 14 modelos</span><h3>Luminárias</h3><p>Luminárias menores, de teto e abajures. Luz filtrada pelos nós, no tamanho e na cor do seu ambiente.</p><button type="button" data-abre-lum aria-haspopup="dialog">Abrir o catálogo de luminárias</button></div>
-      </article>
+      <button type="button" class="peca p-cad p-cad-inv" data-abre-lum aria-haspopup="dialog">
+        <span class="txt">
+          <span class="ouro">Coleção assinada · Catálogo · 14 modelos</span>
+          <h3>Luminárias</h3>
+          <span class="lema">A luz filtrada pela trama<br>cria acolhimento e presença.</span>
+          <span class="linha-modelos"><span>Menores</span><span>De teto</span><span>Abajures</span></span>
+          <span class="btn-ouro">Abrir o catálogo <span aria-hidden="true">→</span></span>
+        </span>
+        <span class="fotos"><img src="img/luminaria-capa.jpg" alt="Luminária de macramê cor caramelo pendurada em um suporte de madeira com um coração escrito Amor" loading="lazy"></span>
+      </button>
       <article class="peca p-mesa">
         <img src="img/mesa-posta.jpg" alt="Sousplats de macramê em espiral" loading="lazy">
         <div class="info"><h3>Mesa posta</h3><p>Sousplats, porta-guardanapos e caminhos de mesa.</p><button type="button" data-peca="Mesa posta">Montar minha mesa</button></div>
