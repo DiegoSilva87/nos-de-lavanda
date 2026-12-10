@@ -371,14 +371,6 @@ body.travado{overflow:hidden}
 .fb-rodape a{color:var(--ameixa)}
 @media (max-width:860px){.fb-palco{grid-template-columns:1fr}.fb-polaroides{order:-1;height:400px}.fb-quote{min-height:0}}
 
-.dedicatoria{position:absolute;left:25.4%;top:46.2%;z-index:2;pointer-events:none}
-.dedicatoria i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:#F9F5F2;box-shadow:0 0 0 4px rgba(249,245,242,.35)}
-.dedicatoria i::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid rgba(249,245,242,.8);animation:pulso 2.6s ease-out infinite}
-@keyframes pulso{from{transform:scale(1);opacity:1}to{transform:scale(2.4);opacity:0}}
-.dedicatoria em{position:absolute;left:-1.2rem;top:4.2rem;white-space:nowrap;font-style:normal;font-family:var(--display);font-size:clamp(1rem,1.5vw,1.3rem);line-height:1.25;color:var(--ameixa);background:rgba(249,245,242,.88);backdrop-filter:blur(6px);padding:.6rem .95rem;border-radius:10px;box-shadow:0 10px 30px -12px rgba(59,43,63,.5)}
-.dedicatoria em::before{content:"";position:absolute;left:1.2rem;top:-4.2rem;height:4.2rem;width:1px;background:linear-gradient(rgba(249,245,242,.2),rgba(249,245,242,.95))}
-@media (max-width:860px){.dedicatoria em{font-size:.82rem;padding:.4rem .6rem;top:2.2rem;left:-.8rem}.dedicatoria em::before{top:-2.2rem;height:2.2rem;left:.8rem}}
-@media (prefers-reduced-motion:reduce){.dedicatoria i::after{animation:none}}
 /* PROCESSO */
 .passos{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:passo;border-top:1px solid color-mix(in srgb,var(--ameixa) 25%,transparent)}
 .passo{padding:1.8rem 1.6rem 0 0;position:relative}
@@ -588,7 +580,6 @@ footer .base{grid-column:1/-1;border-top:1px solid rgba(249,245,242,.12);padding
     <figure class="atelie-foto" id="atelie-foto">
       <img src="img/tanyeska-atelie.jpg" alt="Tanyeska Pereira sorrindo no ateliê, segurando um rolo de fio cru, com prateleiras de fios, lavandas e um porta-retrato de família ao fundo" loading="lazy">
       <figcaption>Tanyeska Pereira · no ateliê</figcaption>
-      <span class="dedicatoria" aria-label="Dedicatória: Aos meus pais, o primeiro nó de tudo."><i aria-hidden="true"></i><em>Aos meus pais,<br>o primeiro nó de tudo.</em></span>
     </figure>
     <div class="atelie-texto">
       <div>
