@@ -277,16 +277,20 @@ body.travado{overflow:hidden}
 .trilho figcaption span{display:block;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--salvia)}
 
 /* ATELIÊ */
-.atelie .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,6vw,6rem);align-items:center}
-.retratos{position:relative;padding-bottom:18%}
-.retratos .r1{border-radius:16px;overflow:hidden;width:82%;aspect-ratio:397/410}
-.retratos .r1 img,.retratos .r2 img{width:100%;height:100%;object-fit:cover}
-.retratos .r2{position:absolute;right:0;bottom:0;width:40%;aspect-ratio:162/395;border-radius:999px 999px 12px 12px;overflow:hidden;border:7px solid var(--linho)}
-.atelie h2{font-size:clamp(2.6rem,5vw,4.2rem);margin:.8rem 0 1.4rem}
+.atelie .wrap{display:block}
+.atelie-foto{position:relative;margin:0;border-radius:24px;overflow:hidden;aspect-ratio:3/2;box-shadow:0 50px 100px -50px rgba(59,43,63,.55)}
+.atelie-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;transform:scale(1.06);transition:transform 2.4s cubic-bezier(.2,.7,.2,1)}
+.atelie-foto.visto img{transform:none}
+.atelie-foto::after{content:"";position:absolute;inset:14px;border:1px solid rgba(249,245,242,.55);border-radius:14px;pointer-events:none}
+.atelie-foto figcaption{position:absolute;right:30px;bottom:26px;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:#F9F5F2;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+.atelie-texto{position:relative;display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(1.5rem,5vw,5rem);background:var(--linho);border-radius:20px;padding:clamp(1.8rem,4vw,3.2rem);margin:-4rem clamp(0rem,6vw,5rem) 0 0;width:min(1040px,100%);box-shadow:0 30px 60px -40px rgba(59,43,63,.4)}
+.atelie-texto::before{content:"";position:absolute;left:clamp(1.8rem,4vw,3.2rem);top:0;width:64px;height:2px;background:var(--lavanda)}
+.atelie h2{font-size:clamp(2.4rem,4.4vw,3.8rem);margin:.8rem 0 0}
 .atelie p+p{margin-top:1rem}
 .citacao{margin-top:2rem;padding-left:1.4rem;border-left:2px solid var(--lavanda);font-family:var(--display);font-size:clamp(1.5rem,2.4vw,1.9rem);color:var(--ameixa);line-height:1.25}
 .citacao small{display:block;font-family:var(--texto);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--salvia);margin-top:.7rem}
-@media (max-width:860px){.atelie .wrap{grid-template-columns:1fr}}
+@media (max-width:860px){.atelie-texto{grid-template-columns:1fr;margin:-2.5rem 0 0;gap:1rem}.atelie-foto{aspect-ratio:4/3;border-radius:18px}.atelie-foto img{object-position:42% 35%}.atelie-foto figcaption{display:none}}
+@media (prefers-reduced-motion:reduce){.atelie-foto img{transform:none;transition:none}}
 
 
 /* BASTIDORES: espetáculo em quatro atos */
@@ -573,16 +577,20 @@ footer .base{grid-column:1/-1;border-top:1px solid rgba(249,245,242,.12);padding
 
 <section class="secao atelie" id="atelie">
   <div class="wrap">
-    <div class="retratos">
-      <div class="r1"><img src="img/tanyeska.jpg" alt="Tanyeska Pereira sorrindo no ateliê, segurando um rolo de fio" loading="lazy"></div>
-      <div class="r2"><img src="img/painel.jpg" alt="" loading="lazy"></div>
-    </div>
-    <div>
-      <p class="eyebrow">Minha história</p>
-      <h2>Entrelaçando arte, amor e propósito</h2>
-      <p>Sou Tanyeska Pereira, artista têxtil, e o Nós de Lavanda é o ateliê onde transformo fio de algodão em peças que deixam a casa mais acolhedora.</p>
-      <p>Trabalho só por encomenda: cada luminária, bolsa ou mesa posta nasce de uma conversa, ganha a cor e o tamanho certos e é tecida inteira à mão, sem pressa.</p>
-      <blockquote class="citacao">“Essa não sou eu hoje. Essa é a mulher que estou me tornando.”<small>Tanyeska, no Instagram</small></blockquote>
+    <figure class="atelie-foto" id="atelie-foto">
+      <img src="img/tanyeska-atelie.jpg" alt="Tanyeska Pereira sorrindo no ateliê, segurando um rolo de fio cru, com prateleiras de fios, lavandas e um porta-retrato de família ao fundo" loading="lazy">
+      <figcaption>Tanyeska Pereira · no ateliê</figcaption>
+    </figure>
+    <div class="atelie-texto">
+      <div>
+        <p class="eyebrow">Minha história</p>
+        <h2>Entrelaçando arte, amor e propósito</h2>
+      </div>
+      <div>
+        <p>Sou Tanyeska Pereira, artista têxtil, e o Nós de Lavanda é o ateliê onde transformo fio de algodão em peças que deixam a casa mais acolhedora.</p>
+        <p>Trabalho só por encomenda: cada luminária, cadeira ou mesa posta nasce de uma conversa, ganha a cor e o tamanho certos e é tecida à mão, sem pressa.</p>
+        <blockquote class="citacao">“Essa não sou eu hoje. Essa é a mulher que estou me tornando.”<small>Tanyeska, no Instagram</small></blockquote>
+      </div>
     </div>
   </div>
 </section>
@@ -959,6 +967,9 @@ footer .base{grid-column:1/-1;border-top:1px solid rgba(249,245,242,.12);padding
   }
   bts[0].setAttribute('aria-current','true');empilha();requestAnimationFrame(tick);
 })();
+
+/* ---------- Ateliê: a foto 'respira' ao entrar na tela ---------- */
+(function(){const f=document.getElementById('atelie-foto');if(!f)return;new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){f.classList.add('visto');o.disconnect()}},{threshold:.3}).observe(f)})();
 
 /* ---------- Abertura: vídeo ou fotos (prévia) ---------- */
 (function(){
