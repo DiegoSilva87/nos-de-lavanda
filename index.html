@@ -175,6 +175,25 @@ section{scroll-margin-top:80px}
 .p-mesa,.p-casa{grid-column:span 7}.p-bolsa,.p-deco{grid-column:span 5}
 @media (max-width:760px){.p-cad-inv{grid-template-columns:1fr}.p-cad-inv .fotos::before{background:linear-gradient(0deg,#2B1C15 0%,rgba(43,28,21,0) 40%)}.p-cad-inv .txt::before{border:1px solid rgba(201,169,122,.35);border-radius:10px}.p-mesa,.p-casa,.p-bolsa,.p-deco{grid-column:span 12}}
 
+
+/* cards de catálogo no celular: foto inteira e nítida, texto compacto */
+@media (max-width:760px){
+  .p-cad,.p-cad-inv{grid-template-columns:1fr;min-height:0}
+  .p-cad .fotos{position:relative;min-height:0;aspect-ratio:4/5;order:-1}
+  .p-cad .fotos img{position:absolute;inset:0;transform:none!important}
+  .p-cad .fotos::before,.p-cad-inv .fotos::before{background:linear-gradient(0deg,#2B1C15 0%,rgba(43,28,21,0) 9%)}
+  .p-cad-inv .fotos img{object-position:center 70%}
+  .p-cad .txt{padding:1.4rem 1.3rem 1.5rem}
+  .p-cad .txt::before{inset:8px;border:1px solid rgba(201,169,122,.3);border-radius:10px}
+  .p-cad .ouro{font-size:.6rem;letter-spacing:.2em;line-height:1.6}
+  .p-cad h3{font-size:2.3rem;margin:.55rem 0 .35rem}
+  .p-cad .lema{font-size:1.1rem}
+  .p-cad .linha-modelos{gap:.7rem;margin:1rem 0 1.2rem;font-size:.66rem;letter-spacing:.16em;flex-wrap:wrap}
+  .p-cad .linha-modelos span{white-space:nowrap}
+  .p-cad .linha-modelos span+span::before{margin-right:.7rem}
+  .btn-ouro{padding:.85rem 1.2rem;font-size:.68rem;letter-spacing:.16em}
+}
+
 /* CATÁLOGO (tela cheia) */
 .catalogo{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;background:#2B1C15;color:#F1E8DC;overflow-y:auto;overscroll-behavior:contain;z-index:100}
 .catalogo::backdrop{background:#2B1C15}
